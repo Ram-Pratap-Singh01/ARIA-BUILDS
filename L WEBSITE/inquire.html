@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Inquire | LUMINA INTERIORS</title>
+    <meta name="description" content="Begin your consultation with Lumina Interiors. Submit an inquiry for residential design, commercial spaces, or custom furniture commissions." />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Custom Theme Configuration for Tailwind -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "surface-container-low": "#f4f3f3",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#efeded",
+              "surface": "#faf9f9",
+              "primary-fixed-dim": "#c8c6c5",
+              "on-surface": "#1b1c1c",
+              "primary-container": "#1c1b1b",
+              "inverse-on-surface": "#f2f0f0",
+              "on-surface-variant": "#444748",
+              "on-tertiary-fixed": "#1c1c19",
+              "tertiary-fixed-dim": "#c9c6c2",
+              "on-tertiary-fixed-variant": "#474743",
+              "on-primary-fixed-variant": "#474746",
+              "surface-container-high": "#e9e8e8",
+              "outline-variant": "#c4c7c7",
+              "surface-bright": "#faf9f9",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#745c00",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#e9c349",
+              "on-secondary-fixed-variant": "#574500",
+              "tertiary-fixed": "#e5e2dd",
+              "surface-container-highest": "#e3e2e2",
+              "secondary-container": "#fed65b",
+              "background": "#faf9f9",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#241a00",
+              "surface-dim": "#dbdad9",
+              "surface-tint": "#5f5e5e",
+              "primary": "#000000",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-primary-fixed": "#1c1b1b",
+              "primary-fixed": "#e5e2e1",
+              "inverse-primary": "#c8c6c5",
+              "on-primary-container": "#858383",
+              "surface-variant": "#e3e2e2",
+              "tertiary-container": "#1c1c19",
+              "inverse-surface": "#2f3031",
+              "on-tertiary-container": "#858480",
+              "tertiary": "#000000",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#ffe088",
+              "on-tertiary": "#ffffff",
+              "on-background": "#1b1c1c",
+              "secondary": "#735c00",
+              "outline": "#747878"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "margin-desktop": "64px",
+              "container-max": "1280px",
+              "unit": "8px",
+              "section-gap": "120px",
+              "gutter": "32px",
+              "margin-mobile": "20px"
+            },
+            "fontFamily": {
+              "label-sm": ["Montserrat"],
+              "display-lg-mobile": ["Playfair Display"],
+              "body-md": ["Montserrat"],
+              "headline-lg-mobile": ["Playfair Display"],
+              "headline-md": ["Playfair Display"],
+              "display-lg": ["Playfair Display"],
+              "body-lg": ["Montserrat"],
+              "label-lg": ["Montserrat"],
+              "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+              "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+              "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+              "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+              "headline-lg-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+              "headline-md": ["32px", {"lineHeight": "1.4", "fontWeight": "500"}],
+              "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+              "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+              "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+              "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        /* Focus state animations for architectural inputs */
+        .form-input-line {
+            border-bottom: 1px solid #747878;
+            transition: border-color 0.3s ease-out;
+        }
+        .form-input-line:focus {
+            outline: none;
+            border-color: #735c00; /* Subtle Gold */
+            box-shadow: none;
+        }
+
+        /* Custom scrollbar for primary body */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf9f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c4c7c7;
+            border-radius: 0px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+
+    <!-- TopNavBar Component -->
+    <nav class="bg-surface fixed top-0 left-0 right-0 z-50 border-b border-outline-variant h-20 transition-all duration-300 backdrop-blur-md bg-opacity-90">
+        <div class="flex justify-between items-center w-full px-5 md:px-margin-desktop max-w-container-max mx-auto h-full">
+            <a href="index.html" class="font-display-lg text-xl md:text-headline-md tracking-tighter text-primary hover:opacity-85 transition-opacity">
+                LUMINA INTERIORS
+            </a>
+            <div class="hidden md:flex items-center space-x-10">
+                <a id="nav-home" class="font-label-lg text-label-lg transition-colors duration-300 animate-inactive" href="index.html">Home</a>
+                <a id="nav-portfolio" class="font-label-lg text-label-lg transition-colors duration-300 animate-inactive" href="portfolio.html">Portfolio</a>
+                <a id="nav-services" class="font-label-lg text-label-lg transition-colors duration-300 animate-inactive" href="services.html">Services</a>
+                <a id="nav-about" class="font-label-lg text-label-lg transition-colors duration-300 animate-inactive" href="about.html">About</a>
+                <a href="inquire.html" class="ml-6 px-8 py-3 bg-primary text-on-primary font-label-lg text-label-lg tracking-widest scale-95 transition-transform duration-200 hover:scale-100 hover:text-white uppercase border-b-2 border-primary">
+                    Inquire
+                </a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button id="open-menu" class="md:hidden p-2 -mr-2">
+                <span class="material-symbols-outlined text-primary text-3xl">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-surface flex flex-col items-center justify-center space-y-8 translate-x-full transition-transform duration-300">
+        <button id="close-menu" class="absolute top-6 right-6 p-2">
+            <span class="material-symbols-outlined text-primary text-3xl">close</span>
+        </button>
+        <a id="mobile-nav-home" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="index.html">Home</a>
+        <a id="mobile-nav-portfolio" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="portfolio.html">Portfolio</a>
+        <a id="mobile-nav-services" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="services.html">Services</a>
+        <a id="mobile-nav-about" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="about.html">About</a>
+        <a href="inquire.html" class="px-12 py-5 bg-primary text-on-primary font-label-lg text-label-lg tracking-[0.2em] uppercase text-center w-64 mt-4 text-secondary border-b border-secondary">
+            Inquire
+        </a>
+    </div>
+
+    <main class="pt-32 pb-20 md:pb-section-gap px-5 md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-gutter">
+            
+            <!-- Left Column: Inquiry Intro & Contact Details -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+                <div>
+                    <span class="text-secondary font-label-lg text-label-lg uppercase tracking-[0.2em] block mb-4 font-semibold">Contact & Inquiries</span>
+                    <h1 class="font-display-lg text-display-lg-mobile md:text-headline-lg text-primary mb-8 leading-tight">
+                        Begin a Consultation
+                    </h1>
+                    <p class="font-body-lg text-body-md text-on-surface-variant mb-12 leading-relaxed max-w-md">
+                        Thank you for your interest in Lumina Interiors. We accept residential and commercial commissions globally. Please fill out the inquiry form, and our studio representatives will review and reach out within 48 hours.
+                    </p>
+                </div>
+                
+                <div class="space-y-8 border-t border-outline-variant pt-8">
+                    <div>
+                        <h4 class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-2">Our Office</h4>
+                        <p class="font-body-md text-on-surface-variant">
+                            1248 Design District<br/>
+                            New York, NY 10013
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-2">Direct Contact</h4>
+                        <p class="font-body-md text-on-surface-variant">
+                            +1 (212) 555-0198<br/>
+                            <a href="mailto:hello@lumina.design" class="underline hover:text-secondary transition-colors">hello@lumina.design</a>
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-2">Follow</h4>
+                        <div class="flex space-x-6 mt-2">
+                            <a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">Instagram</a>
+                            <a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Consultation Form -->
+            <div class="lg:col-span-7 bg-surface-container-low p-8 md:p-12 border border-outline-variant relative">
+                
+                <form id="inquiry-form" class="space-y-8">
+                    <!-- Name Input -->
+                    <div class="flex flex-col">
+                        <label for="name" class="font-label-lg text-label-lg text-primary uppercase tracking-wider mb-2 font-semibold">Full Name *</label>
+                        <input type="text" id="name" required placeholder="Johnathan Doe" class="form-input-line py-3 bg-transparent text-body-md border-0 border-b border-outline focus:ring-0 w-full placeholder:opacity-50"/>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="flex flex-col">
+                        <label for="email" class="font-label-lg text-label-lg text-primary uppercase tracking-wider mb-2 font-semibold">Email Address *</label>
+                        <input type="email" id="email" required placeholder="john@example.com" class="form-input-line py-3 bg-transparent text-body-md border-0 border-b border-outline focus:ring-0 w-full placeholder:opacity-50"/>
+                    </div>
+
+                    <!-- Project Type Select -->
+                    <div class="flex flex-col">
+                        <label for="project-type" class="font-label-lg text-label-lg text-primary uppercase tracking-wider mb-2 font-semibold">Project Type</label>
+                        <select id="project-type" class="form-input-line py-3 bg-transparent text-body-md border-0 border-b border-outline focus:ring-0 w-full">
+                            <option value="residential" class="bg-surface text-primary">Residential Design</option>
+                            <option value="commercial" class="bg-surface text-primary">Commercial Spaces</option>
+                            <option value="curation" class="bg-surface text-primary">Furniture Curation</option>
+                            <option value="other" class="bg-surface text-primary">Other Inquiry</option>
+                        </select>
+                    </div>
+
+                    <!-- Budget Range Select -->
+                    <div class="flex flex-col">
+                        <label for="budget" class="font-label-lg text-label-lg text-primary uppercase tracking-wider mb-2 font-semibold">Estimated Budget Range</label>
+                        <select id="budget" class="form-input-line py-3 bg-transparent text-body-md border-0 border-b border-outline focus:ring-0 w-full">
+                            <option value="250k+" class="bg-surface text-primary">$250,000 +</option>
+                            <option value="100k-250k" class="bg-surface text-primary">$100,000 - $250,000</option>
+                            <option value="50k-100k" class="bg-surface text-primary">$50,000 - $100,000</option>
+                            <option value="under-50k" class="bg-surface text-primary">Under $50,000</option>
+                        </select>
+                    </div>
+
+                    <!-- Project Description Textarea -->
+                    <div class="flex flex-col">
+                        <label for="description" class="font-label-lg text-label-lg text-primary uppercase tracking-wider mb-2 font-semibold">Project Description & Timeline</label>
+                        <textarea id="description" rows="4" placeholder="Describe your property, goals, and desired timeframe..." class="form-input-line py-3 bg-transparent text-body-md border-0 border-b border-outline focus:ring-0 w-full placeholder:opacity-50 resize-none"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-5 bg-primary text-on-primary font-label-lg text-label-lg uppercase tracking-[0.2em] hover:bg-transparent hover:text-primary border border-primary hover:border-primary transition-all duration-300">
+                        Submit Request
+                    </button>
+                </form>
+
+                <!-- Success State Overlay (Hidden by Default) -->
+                <div id="success-overlay" class="absolute inset-0 bg-surface flex flex-col items-center justify-center p-8 text-center opacity-0 pointer-events-none transition-opacity duration-500 z-10 border border-outline-variant">
+                    <span class="material-symbols-outlined text-secondary text-6xl mb-6">task_alt</span>
+                    <h3 class="font-display-lg text-display-lg-mobile text-primary mb-4">Inquiry Received</h3>
+                    <p class="font-body-md text-on-surface-variant max-w-md mx-auto mb-8 leading-relaxed">
+                        Thank you for reaching out. A copy of your inquiry details has been sent to your email. One of our design associates will contact you within 48 hours.
+                    </p>
+                    <button id="close-success" class="px-8 py-3 border border-primary text-primary font-label-lg text-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">
+                        Back to Form
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="bg-surface-container-low border-t border-outline-variant">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-5 md:px-margin-desktop py-20 max-w-container-max mx-auto">
+            <div class="md:col-span-2">
+                <div class="font-display-lg text-headline-md text-primary mb-8 uppercase tracking-tighter">
+                    LUMINA INTERIORS
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-10 leading-relaxed">
+                    A boutique design collective dedicated to the intersection of architectural rigor and sensory luxury.
+                </p>
+                <div class="flex space-x-6">
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors uppercase font-label-sm tracking-widest" href="#">Instagram</a>
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors uppercase font-label-sm tracking-widest" href="#">LinkedIn</a>
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors uppercase font-label-sm tracking-widest" href="#">Pinterest</a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-label-lg text-label-lg text-primary mb-8 uppercase tracking-widest">Connect</h5>
+                <ul class="space-y-4">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="inquire.html">Inquire</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="about.html">Studio</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="inquire.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-label-lg text-label-lg text-primary mb-8 uppercase tracking-widest">Legal</h5>
+                <ul class="space-y-4">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Use</a></li>
+                    <li><p class="font-label-sm text-label-sm text-on-surface-variant opacity-60 mt-8">© 2024 LUMINA. ALL RIGHTS RESERVED.</p></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shared Main JS Script -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Inquiry Submission Mock Handler -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('inquiry-form');
+            const overlay = document.getElementById('success-overlay');
+            const closeSuccessBtn = document.getElementById('close-success');
+
+            if (form && overlay && closeSuccessBtn) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Show dynamic visual transition to success state
+                    overlay.classList.remove('pointer-events-none');
+                    overlay.classList.add('opacity-100');
+                    overlay.style.opacity = '1';
+                });
+
+                closeSuccessBtn.addEventListener('click', () => {
+                    // Reset form fields
+                    form.reset();
+                    
+                    // Fade out success state
+                    overlay.classList.add('pointer-events-none');
+                    overlay.classList.remove('opacity-100');
+                    overlay.style.opacity = '0';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

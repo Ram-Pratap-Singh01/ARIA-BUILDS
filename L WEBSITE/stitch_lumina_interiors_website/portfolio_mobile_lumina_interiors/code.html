@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | LUMINA INTERIORS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f4f3f3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efeded",
+                    "surface": "#faf9f9",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-surface": "#1b1c1c",
+                    "primary-container": "#1c1b1b",
+                    "inverse-on-surface": "#f2f0f0",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "tertiary-fixed-dim": "#c9c6c2",
+                    "on-tertiary-fixed-variant": "#474743",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface-container-high": "#e9e8e8",
+                    "outline-variant": "#c4c7c7",
+                    "surface-bright": "#faf9f9",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#745c00",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-secondary-fixed-variant": "#574500",
+                    "tertiary-fixed": "#e5e2dd",
+                    "surface-container-highest": "#e3e2e2",
+                    "secondary-container": "#fed65b",
+                    "background": "#faf9f9",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-dim": "#dbdad9",
+                    "surface-tint": "#5f5e5e",
+                    "primary": "#000000",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#1c1b1b",
+                    "primary-fixed": "#e5e2e1",
+                    "inverse-primary": "#c8c6c5",
+                    "on-primary-container": "#858383",
+                    "surface-variant": "#e3e2e2",
+                    "tertiary-container": "#1c1c19",
+                    "inverse-surface": "#2f3031",
+                    "on-tertiary-container": "#858480",
+                    "tertiary": "#000000",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffe088",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1c",
+                    "secondary": "#735c00",
+                    "outline": "#747878"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "section-gap": "120px",
+                    "gutter": "32px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Montserrat"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Montserrat"],
+                    "label-lg": ["Montserrat"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .reveal-on-hover {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease-out;
+        }
+        @media (min-width: 768px) {
+            .project-card:hover .reveal-on-hover {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 767px) {
+            .reveal-on-hover {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .image-zoom:hover img {
+            transform: scale(1.05);
+        }
+        .transition-slow {
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        body {
+            background-color: #faf9f9;
+            color: #1b1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface fixed w-full top-0 z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="font-display-lg text-[22px] md:text-headline-md tracking-tighter text-primary">LUMINA INTERIORS</div>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center space-x-10">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1" href="#">Portfolio</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Services</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">About</a>
+<button class="ml-6 px-6 py-2 bg-primary text-on-primary font-label-lg text-label-lg scale-95 transition-transform duration-200 active:scale-90">Inquire</button>
+</div>
+<!-- Mobile Menu Icon -->
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</div>
+</nav>
+<main class="pt-28 md:pt-32 pb-section-gap">
+<!-- Header Section -->
+<header class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-12 md:mb-20">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-[1.1]">Curation of <br/>Sophisticated Spaces</h1>
+<p class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl">
+                A collection of our most recent transformations, ranging from ultra-minimalist sanctuaries to rich, classical estates. Each project represents our commitment to architectural precision and quiet luxury.
+            </p>
+</header>
+<!-- Filter Chips (Scrollable on Mobile) -->
+<div class="max-w-container-max mx-auto mb-12 md:mb-16 border-b border-outline-variant">
+<div class="px-margin-mobile md:px-margin-desktop flex flex-nowrap md:flex-wrap gap-6 md:gap-8 items-center overflow-x-auto hide-scrollbar pb-6 md:pb-8">
+<button class="font-label-lg text-label-lg text-primary flex items-center gap-2 whitespace-nowrap">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> All Projects
+            </button>
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Modern Minimalism</button>
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Classic Elegance</button>
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap">Urban Industrial</button>
+</div>
+</div>
+<!-- Portfolio Grid -->
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Project 1: Large Featured -->
+<div class="md:col-span-8 group project-card cursor-pointer mb-12">
+<div class="relative aspect-[16/9] overflow-hidden bg-surface-container-high image-zoom">
+<img alt="Modern Minimalist Living" class="w-full h-full object-cover transition-slow" data-alt="A sprawling modern minimalist living room featuring floor-to-ceiling windows overlooking a serene misty forest. The interior is defined by a monochromatic palette of soft whites and deep charcoals, with a large modular linen sofa and a sculptural marble coffee table. Soft morning light floods the room, emphasizing the clean architectural lines and high-end materials. The atmosphere is one of profound quiet luxury and stillness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4YSYy0ZK9HiXD-fnqjbWMtKEBH67iI1g6Hdouqq6r0ORME_w6sPhEGO-C-ykvlXRl3URSXFEiJK6mezBejaucQmyp0-_qHnD_17ryFnKpICnhE6aUsjWwHCBNSWuSF0icK5XFkGxnpwHhpcD7UGkqhn0sQobSivySXsZcPIzZRQT2yQrFxgClqhclxW9U47fBmHOGm14wwAKPRpSA3Z6E-YrqtHC831L06_RsaybO8BFglnhWOLGt3wx8KTEq32e0Mt2u-MfL8-Y"/>
+<div class="absolute inset-0 bg-primary/10 md:bg-primary/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 md:mt-8 flex justify-between items-start">
+<div>
+<span class="font-label-sm text-[10px] md:text-label-sm text-secondary uppercase tracking-widest mb-2 block">Modern Minimalism</span>
+<h3 class="font-headline-lg text-[24px] md:text-headline-md mb-2">The Ethereal Residence</h3>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant max-w-lg reveal-on-hover">
+                            A study in light and geometry, this residence strips away the unnecessary to reveal the soul of the structure. High-resolution textures of raw concrete and oak provide tactile warmth.
+                        </p>
+</div>
+<span class="material-symbols-outlined text-[24px] md:text-headline-md font-light">north_east</span>
+</div>
+</div>
+<!-- Project 2: Vertical Small -->
+<div class="md:col-span-4 group project-card cursor-pointer mb-12 md:mt-24">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-high image-zoom">
+<img alt="Classic Elegance Library" class="w-full h-full object-cover transition-slow" data-alt="Close-up detail of a classic luxury library with dark walnut wood shelving and gold-leaf accents. A vintage velvet armchair in deep forest green sits beside a solid brass floor lamp. The lighting is moody and focused, creating rich shadows and highlighting the fine texture of leather-bound books and ornate moldings. The mood is sophisticated, scholarly, and timelessly elegant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeFlmtoCv3A79vp78QZLdw8ytwmz2CZjir0YMhpcPGCB7LHqtcCVfpz0AbCW7QUzdjGEJ8HQ1bOBE7igXwedVOaj59OIcKoBlZP5fUH868f5wYAxZE0SzuQ4NKraf-BKVS8qYy8Cus1I1z8LPzY-aSGKI_P525fZVUeZqYRydSqltYTvBdV94GvG50jND2sfqb8olYmfmdRelkP7YqOUFRS8iLAaJ_HQHmLyY8mbgNyWBuPLuy9H4Q0G7WD3xGIx1uyT95rJbHf20"/>
+<div class="absolute inset-0 bg-primary/10 md:bg-primary/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 md:mt-8">
+<span class="font-label-sm text-[10px] md:text-label-sm text-secondary uppercase tracking-widest mb-2 block">Classic Elegance</span>
+<h3 class="font-headline-lg text-[24px] md:text-headline-md mb-2">Heritage Study</h3>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant reveal-on-hover">
+                        Redefining traditional luxury through bespoke millwork and curated antiques in a contemporary context.
+                    </p>
+</div>
+</div>
+<!-- Project 3: Medium Side-by-Side -->
+<div class="md:col-span-5 group project-card cursor-pointer mb-12">
+<div class="relative aspect-square md:aspect-square overflow-hidden bg-surface-container-high image-zoom">
+<img alt="Urban Industrial Kitchen" class="w-full h-full object-cover transition-slow" data-alt="An urban industrial loft kitchen featuring exposed red brick walls and matte black steel cabinetry. Polished concrete floors reflect the natural light from tall industrial windows. A long kitchen island made of reclaimed wood adds warmth to the cool metallic surfaces. The styling is minimal with professional-grade appliances and subtle gold accents. The atmosphere is edgy yet refined." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASDz6O5M5E-jOJDPbJiongKUQcmInh1tw-ICEqFiwpre_vKC03j6x1qin6IYrGAFJPMD0HAGij8WDN9FOT4Wg-X_IqL5pK0PIjR6v99S85yeXLXBeacECNL_9VGAAukpomY5iCwC2dwCoWqDKOVxOmr-GqhukijLWl1EO4EElptzbhGiL7KEPEAtkfl9wY_rkEKtVWFzQtYy7cOAtElzYncrEA1ID-Vj3Lt_CbO4HxWLP9pSMvdapuQTKr5Xsuxq_LDmHnyhJpylI"/>
+<div class="absolute inset-0 bg-primary/10 md:bg-primary/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 md:mt-8">
+<span class="font-label-sm text-[10px] md:text-label-sm text-secondary uppercase tracking-widest mb-2 block">Urban Industrial</span>
+<h3 class="font-headline-lg text-[24px] md:text-headline-md mb-2">Soho Loft</h3>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant reveal-on-hover">
+                        Balancing raw structural elements with refined finishes to create a warm, livable urban sanctuary.
+                    </p>
+</div>
+</div>
+<!-- Project 4: Large Horizontal -->
+<div class="md:col-span-7 group project-card cursor-pointer mb-12 md:mt-[-80px]">
+<div class="relative aspect-[16/10] overflow-hidden bg-surface-container-high image-zoom">
+<img alt="Modern Minimalist Bath" class="w-full h-full object-cover transition-slow" data-alt="A grand master bathroom with a freestanding white soaking tub as the centerpiece, placed on a slab of Nero Marquina marble. Floor-to-ceiling frosted glass walls provide privacy while diffusing soft natural light. Subtle gold plumbing fixtures and a minimalist chandelier add a touch of glamour. The design is clean, spacious, and evokes the feeling of a world-class luxury spa." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu3-Fm5j5AiFtpXa55YnICDvEcqn9I5Pb2QyzeIrNPb_78k_uj1m6b0uByEzA1T6QpGYJxYVyI8HIh90aFw9uQD7GG--i10RXy7LQKysCFVpbRabDr6EoYGpjdwnk3lHp2O2u7EHuyNAfRbc5aPfi0ImsS0TBedPZTFiowaKZnG67Nt-wpHlHti7ubSdNLZkFbjPV-ahu71hLbQGjCU-_wDChn6962-hNNVpMFE2U60Nm_N-fOt1lM39og5hA0XM5JCSnxdcHAcQo"/>
+<div class="absolute inset-0 bg-primary/10 md:bg-primary/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 md:mt-8">
+<span class="font-label-sm text-[10px] md:text-label-sm text-secondary uppercase tracking-widest mb-2 block">Modern Minimalism</span>
+<h3 class="font-headline-lg text-[24px] md:text-headline-md mb-2">The Obsidian Suite</h3>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant max-w-lg reveal-on-hover">
+                        A master bath transformation that prioritizes wellness and sensory experience through materiality.
+                    </p>
+</div>
+</div>
+<!-- Project 5: Balanced Grid -->
+<div class="md:col-span-6 group project-card cursor-pointer mb-12">
+<div class="relative aspect-[4/3] overflow-hidden bg-surface-container-high image-zoom">
+<img alt="Classic Elegance Dining" class="w-full h-full object-cover transition-slow" data-alt="An elegant dining room featuring a long dark oak table surrounded by velvet-upholstered chairs in a muted champagne color. A large abstract painting in gold and charcoal tones hangs on a soft grey wall. A sculptural brass pendant light hangs above the table, casting a warm glow. The space is sophisticated and perfectly balanced, designed for hosting high-end dinner parties." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaQKqbp5hXnHW2bxxY0UJw3y-4clzXHvEsumT7C27DM-a4876zs0J3yIa_atj4Ph9Xl2MpG1c0QhBE9aw-4LC-M8rpw5jW10RJN39ma0fBWY41GhfK3JkupRkvwgue0PPp0K6YVfF_dINnxObRWDRWbAFfsMy4fGAouOM5Fz9CMuCnW7GazojZ7ci947yCulTcdNlZZG5FSU-ohwMBlpu97h-mEOr0wveOw1GzsP_m1NwKXQGEWmHHAEQM70EiKSBmQa4Fz26MtE8"/>
+<div class="absolute inset-0 bg-primary/10 md:bg-primary/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 md:mt-8">
+<span class="font-label-sm text-[10px] md:text-label-sm text-secondary uppercase tracking-widest mb-2 block">Classic Elegance</span>
+<h3 class="font-headline-lg text-[24px] md:text-headline-md mb-2">Regency Heights</h3>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant reveal-on-hover">
+                        Sophisticated proportions and a neutral palette create a timeless setting for social gathering.
+                    </p>
+</div>
+</div>
+<!-- Project 6: Narrow Vertical -->
+<div class="md:col-span-6 group project-card cursor-pointer mb-12">
+<div class="relative aspect-[4/3] overflow-hidden bg-surface-container-high image-zoom">
+<img alt="Modern Minimalist Bedroom" class="w-full h-full object-cover transition-slow" data-alt="A light-filled contemporary bedroom with a low-profile platform bed in light ash wood. The walls are finished in a smooth, warm-toned plaster. Large sliding glass doors open onto a minimalist terrace. Bedding consists of high-quality layered linens in oatmeal and ivory. The lighting is integrated and indirect, creating a calm and restful environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPkJMmu3GNc1w1LxQ2TfTjyIOjzdGpqxgoEguBtYuqMDOcOtZtlPN_WQ0fzTGgY-tHEvvt0fkw92enzMidGKjSNGYmtaAJybr3p4RYjq4SRXdI3Q1e_JM5jeb4SNbmwNUm5H7yTmt-TkEiz3sj7-0kgj0CRIbHkHjB3Ni-4wW8BlwKewLBflMNxrbOdZM2WI7LjvNNpf5Eb9kH5WU_zm_E0PemeowBQ3mhsV6YrXBfW5t7rmR3novzyW-VxNmGCqGrWMN0vy-WG7Y"/>
+<div class="absolute inset-0 bg-primary/10 md:bg-primary/20 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="mt-6 md:mt-8">
+<span class="font-label-sm text-[10px] md:text-label-sm text-secondary uppercase tracking-widest mb-2 block">Modern Minimalism</span>
+<h3 class="font-headline-lg text-[24px] md:text-headline-md mb-2">Zenith Apartment</h3>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant reveal-on-hover">
+                        Maximized natural light and concealed storage solutions define this high-altitude urban retreat.
+                    </p>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<section class="mt-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center border-t border-outline-variant pt-section-gap">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8">Ready to define your space?</h2>
+<button class="bg-primary text-on-primary w-full md:w-auto px-12 py-5 md:py-4 font-label-lg text-label-lg hover:bg-on-surface transition-all duration-300">
+                Start a Conversation
+            </button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant">
+<div class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-12 md:mb-0">
+<div class="md:col-span-2 mb-10 md:mb-0">
+<div class="font-display-lg text-[22px] md:text-headline-md text-primary mb-6 uppercase tracking-tighter">LUMINA INTERIORS</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                    ARCHITECTURAL PRECISION IN EVERY DETAIL. We craft environments that embody quiet luxury and timeless sophistication for the discerning client.
+                </p>
+</div>
+<div class="mb-10 md:mb-0">
+<h4 class="font-label-lg text-label-lg mb-6 text-primary">Studio</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Portfolio</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Services</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Process</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">About</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg mb-6 text-primary">Social</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Instagram</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">LinkedIn</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Pinterest</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant py-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center text-on-surface-variant">
+<p class="font-label-sm text-label-sm mb-4 md:mb-0">© 2024 LUMINA INTERIORS.</p>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000');
+            observer.observe(card);
+        });
+
+        // Sticky Navbar subtle shadow on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>About | LUMINA INTERIORS</title>
+    <meta name="description" content="Learn about Lumina Interiors, an interior design collective built on refinement, mathematical precision, and high-end editorial aesthetics." />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Custom Theme Configuration for Tailwind -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "surface-container-low": "#f4f3f3",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#efeded",
+              "surface": "#faf9f9",
+              "primary-fixed-dim": "#c8c6c5",
+              "on-surface": "#1b1c1c",
+              "primary-container": "#1c1b1b",
+              "inverse-on-surface": "#f2f0f0",
+              "on-surface-variant": "#444748",
+              "on-tertiary-fixed": "#1c1c19",
+              "tertiary-fixed-dim": "#c9c6c2",
+              "on-tertiary-fixed-variant": "#474743",
+              "on-primary-fixed-variant": "#474746",
+              "surface-container-high": "#e9e8e8",
+              "outline-variant": "#c4c7c7",
+              "surface-bright": "#faf9f9",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#745c00",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#e9c349",
+              "on-secondary-fixed-variant": "#574500",
+              "tertiary-fixed": "#e5e2dd",
+              "surface-container-highest": "#e3e2e2",
+              "secondary-container": "#fed65b",
+              "background": "#faf9f9",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#241a00",
+              "surface-dim": "#dbdad9",
+              "surface-tint": "#5f5e5e",
+              "primary": "#000000",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-primary-fixed": "#1c1b1b",
+              "primary-fixed": "#e5e2e1",
+              "inverse-primary": "#c8c6c5",
+              "on-primary-container": "#858383",
+              "surface-variant": "#e3e2e2",
+              "tertiary-container": "#1c1c19",
+              "inverse-surface": "#2f3031",
+              "on-tertiary-container": "#858480",
+              "tertiary": "#000000",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#ffe088",
+              "on-tertiary": "#ffffff",
+              "on-background": "#1b1c1c",
+              "secondary": "#735c00",
+              "outline": "#747878"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "margin-desktop": "64px",
+              "container-max": "1280px",
+              "unit": "8px",
+              "section-gap": "120px",
+              "gutter": "32px",
+              "margin-mobile": "20px"
+            },
+            "fontFamily": {
+              "label-sm": ["Montserrat"],
+              "display-lg-mobile": ["Playfair Display"],
+              "body-md": ["Montserrat"],
+              "headline-lg-mobile": ["Playfair Display"],
+              "headline-md": ["Playfair Display"],
+              "display-lg": ["Playfair Display"],
+              "body-lg": ["Montserrat"],
+              "label-lg": ["Montserrat"],
+              "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+              "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+              "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+              "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+              "headline-lg-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+              "headline-md": ["32px", {"lineHeight": "1.4", "fontWeight": "500"}],
+              "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+              "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+              "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+              "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .mask-image-reveal {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mask-image-reveal.visible {
+            clip-path: inset(0 0 0 0);
+        }
+
+        /* Custom scrollbar for primary body */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf9f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c4c7c7;
+            border-radius: 0px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+
+    <!-- TopNavBar Component -->
+    <nav class="bg-surface fixed top-0 left-0 right-0 z-50 border-b border-outline-variant h-20 transition-all duration-300 backdrop-blur-md bg-opacity-90">
+        <div class="flex justify-between items-center w-full px-5 md:px-margin-desktop max-w-container-max mx-auto h-full">
+            <a href="index.html" class="font-display-lg text-xl md:text-headline-md tracking-tighter text-primary hover:opacity-85 transition-opacity">
+                LUMINA INTERIORS
+            </a>
+            <div class="hidden md:flex items-center space-x-10">
+                <a id="nav-home" class="font-label-lg text-label-lg transition-colors duration-300" href="index.html">Home</a>
+                <a id="nav-portfolio" class="font-label-lg text-label-lg transition-colors duration-300" href="portfolio.html">Portfolio</a>
+                <a id="nav-services" class="font-label-lg text-label-lg transition-colors duration-300" href="services.html">Services</a>
+                <a id="nav-about" class="font-label-lg text-label-lg transition-colors duration-300" href="about.html">About</a>
+                <a href="inquire.html" class="ml-6 px-8 py-3 bg-primary text-on-primary font-label-lg text-label-lg tracking-widest scale-95 transition-transform duration-200 hover:scale-100 hover:text-white uppercase">
+                    Inquire
+                </a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button id="open-menu" class="md:hidden p-2 -mr-2">
+                <span class="material-symbols-outlined text-primary text-3xl">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-surface flex flex-col items-center justify-center space-y-8 translate-x-full transition-transform duration-300">
+        <button id="close-menu" class="absolute top-6 right-6 p-2">
+            <span class="material-symbols-outlined text-primary text-3xl">close</span>
+        </button>
+        <a id="mobile-nav-home" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="index.html">Home</a>
+        <a id="mobile-nav-portfolio" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="portfolio.html">Portfolio</a>
+        <a id="mobile-nav-services" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="services.html">Services</a>
+        <a id="mobile-nav-about" class="font-display-lg text-2xl tracking-widest uppercase text-primary transition-colors" href="about.html">About</a>
+        <a href="inquire.html" class="px-12 py-5 bg-primary text-on-primary font-label-lg text-label-lg tracking-[0.2em] uppercase text-center w-64 mt-4">
+            Inquire
+        </a>
+    </div>
+
+    <main class="pt-20">
+        <!-- Hero Section / Brand Statement -->
+        <section class="min-h-[600px] md:min-h-[716px] flex flex-col justify-center px-5 md:px-margin-desktop max-w-container-max mx-auto py-16 md:py-section-gap">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+                <div class="md:col-span-8 reveal-on-scroll">
+                    <span class="font-label-lg text-label-lg text-secondary uppercase tracking-[0.2em] mb-6 block font-semibold">About the Studio</span>
+                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8 leading-tight">
+                        ARCHITECTURAL PRECISION IN EVERY DETAIL.
+                    </h1>
+                </div>
+                <div class="md:col-span-4 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <p class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-sm leading-relaxed">
+                        Lumina Interiors was founded on the belief that beauty is a byproduct of mathematical accuracy and artistic restraint.
+                    </p>
+                </div>
+            </div>
+            <!-- Hero Aesthetic Image -->
+            <div class="mt-16 h-[300px] md:h-[500px] w-full overflow-hidden mask-image-reveal bg-surface-container">
+                <img alt="Elegant champagne marble interior detail" class="w-full h-full object-cover grayscale-[20%] brightness-95" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxMSp6jK9F2rwIMUTPgjpajfjys5vKc81TUlM3VzX1EN6X3gwfbMqxf3lIH8Mx5yz5owXDg-HPIB_teRCdySQ7alpOU4CnvCnxYScRkrTRpX22dqwNnO5ezdArGZiIc6wL2X7TovH0HzoV3iZOHeaKUhfnvf_qD6GQBP9PAs9EMXz0m1unV2qmERAWcCccARRANIRECA1PxxO4pFNU3Xg0pLxEldwigNq3_wSQf2s_8dqG75MLwAx3JAS7xcleS_yi9b9zGhBnChI"/>
+            </div>
+        </section>
+
+        <!-- Studio History / Philosophy -->
+        <section class="bg-surface-container-low py-20 md:py-section-gap">
+            <div class="px-5 md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
+                    <div class="reveal-on-scroll order-2 md:order-1">
+                        <img alt="Macro details of raw materials - wood, stone, brass" class="w-full aspect-[4/5] object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX_YV7O7JE-oSt1iT0aUa_mzEnyFfT8r3KovNLhudHlMUx9LYb03RzYP_hBrNhAmNu3hkY8fWkewwJ5azdFdCZikeAtUrgjPnCd5NF1RIfJTgiwPALi7crTWego8-BGf392nKYmwOpxokJLoGSKGTJplhnPjWaF4IQ-BEdfW5p2FAGv43VGqtGcbUGV1v_FUBgZDOYyrJZMbJzN0azVjrTQAxKwMc1XARlbQO0tNa091YaKD5Nn4ndVVoAe0x5YqdUZkPDLGaRA60"/>
+                    </div>
+                    <div class="reveal-on-scroll order-1 md:order-2" style="transition-delay: 200ms;">
+                        <h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg mb-8 text-primary">A Decade of Refinement</h2>
+                        <div class="space-y-6 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            <p>
+                                Founded in 2014, Lumina Interiors has evolved from a boutique design atelier to a multi-disciplinary studio. We specialize in residential and commercial spaces that demand more than just aesthetics—they demand structural integrity and a narrative soul.
+                            </p>
+                            <p>
+                                Our process is rigorous. We begin with the skeleton of a space, ensuring that the fundamental geometry is balanced before a single material is selected. This dedication to precision ensures that our interiors are not just temporary trends, but timeless environments.
+                            </p>
+                            <div class="pt-8 flex gap-12">
+                                <div>
+                                    <span class="block font-display-lg text-headline-lg text-primary">150+</span>
+                                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Projects Completed</span>
+                                </div>
+                                <div>
+                                    <span class="block font-display-lg text-headline-lg text-primary">12</span>
+                                    <span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Design Awards</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet the Team Section -->
+        <section class="py-20 md:py-section-gap px-5 md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="text-center mb-16 md:mb-20 reveal-on-scroll">
+                <span class="font-label-lg text-label-lg text-secondary uppercase tracking-[0.2em] mb-4 block font-semibold">The Visionaries</span>
+                <h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg text-primary">Meet the Team</h2>
+            </div>
+            
+            <!-- Team Grid - Asymmetric Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <!-- Member 1 -->
+                <div class="reveal-on-scroll group transition-transform duration-500 hover:-translate-y-2 mb-8 md:mb-0" style="transition-delay: 100ms;">
+                    <div class="relative overflow-hidden mb-6 aspect-[3/4] bg-surface-container">
+                        <img alt="Elena Vance - Founder & Principal Architect" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0FSCG4wENWz2ruLSh-w1cN0ZjhNAPYJKmxXAsvzYsBGv83akEiLJ4nSpGtq1vezwN3BFMGD9NdoTekLLKr_BjfFSyRCt7hErtHZbX-AnY668tcoO-MubcIiFrzFpoZ2CjNXH5MLVGROP2dVRKHfcp3xga3uTfGQWOlMsxteihAmkibeFhqpoMFq8VDPIp92-lsqF9m0aAgSBgfm-LGi0XQ52GYruOSLiVCYAdqYhZwtl7bH2tNtNccl0ftc1M9MdM8bhRdxBsqH8"/>
+                        <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h3 class="font-headline-md text-2xl text-primary">Elena Vance</h3>
+                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Founder &amp; Principal Architect</p>
+                </div>
+                <!-- Member 2 (Offset on desktop for asymmetric gallery effect) -->
+                <div class="reveal-on-scroll group transition-transform duration-500 hover:-translate-y-2 md:translate-y-12 mb-8 md:mb-0" style="transition-delay: 200ms;">
+                    <div class="relative overflow-hidden mb-6 aspect-[3/4] bg-surface-container">
+                        <img alt="Marcus Thorne - Lead Interior Designer" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfVosn__zQg5jj4GIDKnM3VQdzzcanqPO6Zk2Q4nboQyvphtyw2sm44UcRqgJ8O00DEgP1qa_Xln9xdPn2nw6y2YFLVguhgHia_XgG0TOgvdyITHLGU6oDuO_bnUxiVoj7jNnJE7UdNq89gv7WvHMYyXKIRJgehSuUtjmYhxUbwmwDerzEQyZrV6aakrnVoDIzJ_kr3JKI2_ePt4cZgJrFSkkhvMZMjg_1JfXdNMWc6GD-3SJTgDXXsi3cKivOHIytwzukyY2zrQU"/>
+                        <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h3 class="font-headline-md text-2xl text-primary">Marcus Thorne</h3>
+                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Lead Interior Designer</p>
+                </div>
+                <!-- Member 3 -->
+                <div class="reveal-on-scroll group transition-transform duration-500 hover:-translate-y-2 mb-8 md:mb-0" style="transition-delay: 300ms;">
+                    <div class="relative overflow-hidden mb-6 aspect-[3/4] bg-surface-container">
+                        <img alt="Sophia Chen - Head of Materiality" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyhuliCW8dlEoJXr8Ti3kDhOwyywbm0WWyMRMB2GOscHXOhxe9Seykv3txaFU73q1nWrnicUrc1neu9-Yiza10T5bawd6DS3POtWq4bjF0N-UKJJBzSDRhjWXyJLlI9z7yk9gBe0Y5o_g7TPweD-yqn5LgK66c0dUsa133dNWu1jsVSdcvUsCSaqoY7nPORcETLezDJnO_Zu1I0l-pkmqsSKtngCaNjKzuLLP__RcIKxr4G7zh68DaQh9bwFsigsVnJWQLIwMUawM"/>
+                        <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h3 class="font-headline-md text-2xl text-primary">Sophia Chen</h3>
+                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Head of Materiality</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 md:py-section-gap bg-primary text-on-primary mt-12 md:mt-24">
+            <div class="px-5 md:px-margin-desktop max-w-container-max mx-auto text-center reveal-on-scroll">
+                <h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg mb-8 leading-tight">Ready to define your space?</h2>
+                <p class="font-body-lg text-body-md md:text-body-lg text-primary-fixed-dim max-w-2xl mx-auto mb-12 opacity-85 leading-relaxed">
+                    Our team is currently accepting commissions for the upcoming season. Let's discuss your vision.
+                </p>
+                <a href="inquire.html" class="inline-block bg-surface text-primary px-12 py-4 font-label-lg text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-all duration-300 uppercase tracking-widest text-center">
+                    Book a Consultation
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="bg-surface-container-low border-t border-outline-variant">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-5 md:px-margin-desktop py-20 max-w-container-max mx-auto">
+            <div class="md:col-span-2">
+                <div class="font-display-lg text-headline-md text-primary mb-8 uppercase tracking-tighter">
+                    LUMINA INTERIORS
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-10 leading-relaxed">
+                    A boutique design collective dedicated to the intersection of architectural rigor and sensory luxury.
+                </p>
+                <div class="flex space-x-6">
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors uppercase font-label-sm tracking-widest" href="#">Instagram</a>
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors uppercase font-label-sm tracking-widest" href="#">LinkedIn</a>
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors uppercase font-label-sm tracking-widest" href="#">Pinterest</a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-label-lg text-label-lg text-primary mb-8 uppercase tracking-widest">Connect</h5>
+                <ul class="space-y-4">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="inquire.html">Inquire</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="about.html">Studio</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="inquire.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-label-lg text-label-lg text-primary mb-8 uppercase tracking-widest">Legal</h5>
+                <ul class="space-y-4">
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                    <li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Use</a></li>
+                    <li><p class="font-label-sm text-label-sm text-on-surface-variant opacity-60 mt-8">© 2024 LUMINA. ALL RIGHTS RESERVED.</p></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shared Main JS Script -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Scroll Reveal Activation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-on-scroll, .mask-image-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

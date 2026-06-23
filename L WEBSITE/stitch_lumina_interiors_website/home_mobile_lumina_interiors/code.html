@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUMINA INTERIORS | Architectural Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f4f3f3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efeded",
+                    "surface": "#faf9f9",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-surface": "#1b1c1c",
+                    "primary-container": "#1c1b1b",
+                    "inverse-on-surface": "#f2f0f0",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "tertiary-fixed-dim": "#c9c6c2",
+                    "on-tertiary-fixed-variant": "#474743",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface-container-high": "#e9e8e8",
+                    "outline-variant": "#c4c7c7",
+                    "surface-bright": "#faf9f9",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#745c00",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-secondary-fixed-variant": "#574500",
+                    "tertiary-fixed": "#e5e2dd",
+                    "surface-container-highest": "#e3e2e2",
+                    "secondary-container": "#fed65b",
+                    "background": "#faf9f9",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-dim": "#dbdad9",
+                    "surface-tint": "#5f5e5e",
+                    "primary": "#000000",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#1c1b1b",
+                    "primary-fixed": "#e5e21",
+                    "inverse-primary": "#c8c6c5",
+                    "on-primary-container": "#858383",
+                    "surface-variant": "#e3e2e2",
+                    "tertiary-container": "#1c1c19",
+                    "inverse-surface": "#2f3031",
+                    "on-tertiary-container": "#858480",
+                    "tertiary": "#000000",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffe088",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1c",
+                    "secondary": "#735c00",
+                    "outline": "#747878"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "section-gap": "120px",
+                    "gutter": "32px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Montserrat"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Montserrat"],
+                    "label-lg": ["Montserrat"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf9f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c4c7c7;
+        }
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-menu.hidden-menu {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed overflow-x-hidden">
+<!-- Mobile Navigation Drawer -->
+<div class="fixed inset-0 z-[60] bg-surface flex flex-col items-center justify-center space-y-8 hidden-menu" id="mobile-menu">
+<button class="absolute top-6 right-6 p-2" id="close-menu">
+<span class="material-symbols-outlined text-primary text-3xl">close</span>
+</button>
+<a class="font-display-lg text-headline-md tracking-widest text-primary" href="#">Home</a>
+<a class="font-display-lg text-headline-md tracking-widest text-primary" href="#">Portfolio</a>
+<a class="font-display-lg text-headline-md tracking-widest text-primary" href="#">Services</a>
+<a class="font-display-lg text-headline-md tracking-widest text-primary" href="#">About</a>
+<button class="px-12 py-5 bg-primary text-on-primary font-label-lg text-label-lg tracking-[0.2em] uppercase">
+            Inquire
+        </button>
+</div>
+<!-- TopNavBar -->
+<nav class="bg-surface/90 fixed top-0 left-0 right-0 z-50 border-b border-outline-variant backdrop-blur-md h-20 transition-all duration-300">
+<div class="flex justify-between items-center w-full px-5 h-full">
+<div class="font-display-lg text-xl md:text-headline-md tracking-tighter text-primary">
+                LUMINA INTERIORS
+            </div>
+<!-- Mobile Menu Toggle -->
+<button class="p-2 -mr-2" id="open-menu">
+<span class="material-symbols-outlined text-primary text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[100svh] overflow-hidden flex items-center">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A grand luxury interior living room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnCwVlQywOwnLuCBKK6CUSgv-oujvpnvSWym-VRrdQtsxhyT1gp0F8ZO9K_iq8lJ9qtkcU-ZaLp15rzfO-EPwzP08xMaGWxxdldWeex6I8jEJYSEEGR9RhOP_G8D91aa5apDHLKPEJAhon_JCQXoVMxqBumAy6DROhjnga8wO0yutp51I6fiXiGAB98agCVYZdnhhsc639Ju4GwocLUj1nG-vd8kvXhJeRFn8SXtSJuFAnmknheGMIVXCYObhPs74cY7UsI4VEoQ4"/>
+<div class="absolute inset-0 bg-black/40"></div>
+</div>
+<div class="relative z-10 w-full px-5 text-on-primary text-center">
+<h1 class="font-display-lg text-display-lg-mobile mb-6 leading-tight">
+                    Architectural Precision. <br/>
+<span class="italic font-normal">Sublime Living.</span>
+</h1>
+<p class="font-body-md text-body-md mb-10 mx-auto max-w-[280px] opacity-90 leading-relaxed">
+                    Crafting bespoke interiors that harmonize structural integrity with high-end aesthetics.
+                </p>
+<div class="flex flex-col space-y-4 items-center">
+<button class="w-full max-w-[280px] py-5 bg-primary text-on-primary font-label-lg text-label-lg border border-primary uppercase tracking-widest active:scale-95 transition-transform">
+                        View Portfolio
+                    </button>
+<button class="w-full max-w-[280px] py-5 border border-white text-white font-label-lg text-label-lg uppercase tracking-widest active:scale-95 transition-transform">
+                        Our Story
+                    </button>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-20 px-5 max-w-container-max mx-auto">
+<div class="mb-12">
+<h2 class="font-headline-lg text-headline-lg-mobile mb-4">Our Expertise</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">A comprehensive approach to luxury design, spanning from structural conceptualization to the final curated object.</p>
+<a class="inline-block font-label-lg text-label-lg text-primary border-b border-primary pb-1 uppercase tracking-widest" href="#">Explore Services</a>
+</div>
+<div class="space-y-16">
+<!-- Service 1 -->
+<div>
+<div class="aspect-[4/5] mb-6 overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Architectural Planning" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ2KEB1G-S3RjLllHlGEcKCyaunKlKqKd9iatIZ-Bt5-X4qNKQj9U1kYkoZunW7RX1ZZUZiKQsBaybuggOHBy0ivVAdAm13kQlvHd622QY59LHXjmglcJGTWAmb7tJo6uScosdTcUhmKzV6F-Fh66ljoe6jcRTL0qLKamvCODlHGUMgFXM3zNvb-ga6QLACVpvhp6Fd2aoq54acNtu44zq4uVDgcuxBEScrX6DVC9voZHqfF6kLczYmHi4MN2jHWW4mZfCvQxPTnU"/>
+</div>
+<span class="block font-label-sm text-label-sm text-secondary mb-3 uppercase tracking-[0.2em]">01 / Strategy</span>
+<h3 class="font-headline-md text-2xl mb-3">Architectural Planning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Defining the spatial flow and structural narrative of your environment before a single stone is laid.</p>
+</div>
+<!-- Service 2 -->
+<div>
+<div class="aspect-[4/5] mb-6 overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Interior Architecture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfiPH48-f3LajPl1pQZBunee-1WJ9srzPhEiAsfaYBXegSht89OnyeVi6ABf8JCZszZqi2oe_GnS14fg9d5ugY8N90b3I585sG3NmKfFAX3IQZNsAtlx6DDfowcX4xSH_h4MAtTimhBD_THpehoxtMPyDsBWfwQLx-A-NOrJcSHd3exM-vnwVDPO3SU06uw_yHrUMH7x4S7_tX1i4BLeu3Q4EqUqGVKHgZC8kRqs--Z-Vj14Kedgj3LEyRePi0OOzimF-b4_ykbC8"/>
+</div>
+<span class="block font-label-sm text-label-sm text-secondary mb-3 uppercase tracking-[0.2em]">02 / Curation</span>
+<h3 class="font-headline-md text-2xl mb-3">Interior Architecture</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Synthesizing materials, lighting, and bespoke cabinetry into a cohesive editorial vision.</p>
+</div>
+<!-- Service 3 -->
+<div>
+<div class="aspect-[4/5] mb-6 overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Bespoke Furnishing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4RqeS5vFLZFgutSFgLaxyixrgHYOZtSdTKGjJ3W1K9PgmFsBQXdNn4-aywGurePtoICgHYX3Ij1z2UJqRqHxSQxRl7z7JKA9MRu1lINNE_37hOcYgWQjycKpis35XZx8h7gs8hQBGOI17V9QsS9oMkNd04tILvOZo2u0Tzb4OIwfDel-iUah1Focd7ycongI9PWQDbJtju3STum4L5XUBMc9qbEB2z2HGkbgpyQYgiDaFXXey0n4ZWaxmiagy527-Y6lrga46VKI"/>
+</div>
+<span class="block font-label-sm text-label-sm text-secondary mb-3 uppercase tracking-[0.2em]">03 / Detail</span>
+<h3 class="font-headline-md text-2xl mb-3">Bespoke Furnishing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Source and custom design of unique pieces that elevate the everyday living experience.</p>
+</div>
+</div>
+</section>
+<!-- Selected Works -->
+<section class="bg-surface-container-low py-20 overflow-x-hidden">
+<div class="px-5 mb-10">
+<h2 class="font-headline-lg text-headline-lg-mobile">Selected Works</h2>
+</div>
+<div class="flex space-x-5 px-5 overflow-x-auto snap-x snap-mandatory no-scrollbar">
+<!-- Project 1 -->
+<div class="min-w-[85%] snap-center">
+<div class="aspect-[4/5] overflow-hidden mb-5">
+<img class="w-full h-full object-cover" data-alt="The Lake Residence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5pMqxfQARRvH_H9Ao5b-p83IM3iv99Pcv3RxGazq7aYSDsY53sli2VdzoF8d8DmX4Pb1Vi1i1B0Od9wR67u1wD0O6CLPo8bDtbYnFR0xr6jPmlSjsroCvuAT-50BbcfvKM-iIXgO2CMcO_JXxZAXH-7H5Ql-j1BdUtaq0X1q4Om54UuP-sO7wdx1m4-tmHYhwPs-jfMUKDitoP8qMkHXcO9-7cypaaia3asN2WcZFkqkvIpThMJ9eqJW2c0Q3LIM0b3GOOM2IVlU"/>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-1 block">Geneva, Switzerland</span>
+<h4 class="font-headline-md text-xl mb-1">The Lake Residence</h4>
+</div>
+<!-- Project 2 -->
+<div class="min-w-[85%] snap-center">
+<div class="aspect-[4/5] overflow-hidden mb-5">
+<img class="w-full h-full object-cover" data-alt="Manhattan Loft" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpc1GQ8SEeHRBc2y3xin7uD1az1iUfy8otRfTXRjphYSoWmbqm1WWELXJLJsixPQShuLMi_AzuBOyqW89t3mb5m0tNDfDlvNces9if2PaWSqwO5ypnCOsmEa2a3SRVfhHgHwTSmeCuz_7EWx_31BSNvPvvo3OAt0AmNjorzldWMrfQ7UJWNUZtowUj7b8bmp8YeJKACjh35VF0lKOR9DOsG1YzizgM2dYwmO30XwR5tLw2PP1DSLuc7MqmfJtmQIn-XQ9DvGdAv28"/>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-1 block">New York, NY</span>
+<h4 class="font-headline-md text-xl mb-1">Manhattan Loft</h4>
+</div>
+</div>
+<!-- Custom scrollbar styling to hide -->
+<style>
+                .no-scrollbar::-webkit-scrollbar { display: none; }
+                .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+            </style>
+</section>
+<!-- Testimonial -->
+<section class="py-20 px-5 text-center">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<blockquote class="font-display-lg text-2xl mb-8 leading-snug">
+                "Lumina Interiors transformed our space into a living piece of art. Their attention to detail is unparalleled."
+            </blockquote>
+<div class="flex flex-col items-center">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover" data-alt="Julian Vane" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs5nEGtK4VIQSdcmo_oy4fpY0rhH0RZcqiRV69On7uZYsirDSHx6COme8Fp4PzJeA42StJaKYqMJXkIfeVjK5ENT_6N8tRzA_eYPGZb_2oekcAUeooh16X5DX1L9hsqZZyF8Lql4lJ7Ho9pbX8yLvuUm43EdWqE-qzafI1PF1HkBqpuIe56kdDS5GFwSFVCLyTyz4kKiU7T3io2dtule2pT-QxQgKwF8rY7eok7_Ks_p0gzd83rqqOWfa6UJjV_34Vs8pmgokgr34"/>
+</div>
+<p class="font-label-lg text-label-sm text-primary uppercase tracking-widest">Julian Vane</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant">Private Client, Zurich</p>
+</div>
+</section>
+<!-- CTA -->
+<section class="relative h-[500px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0">
+<img class="w-full h-full object-cover" data-alt="Sculpture in hallway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKU7OAMYASd5zfsqjEww_Ov6Kpd3828b4gMnXOgHJOFSrLEePNvOKakeJNDT59Ab9onEWnHvE8vx0BYF_sZjUu0Vam0f-YD57P7ByoIfgkzPuzTMCzqtRuJhdyzdkaO5Q3EVBAUOs4a9wUZEhfftt42gYxDSqm8_mdniNT9DU4a2J61ztD5E2y-bBCTUxF3BSz1zxY-qKeRRR4yAHQwN1OL1AN7OZznsz2S-utrNrH8SNTsLlt-23iYBAOw4b02Qe9TevHhrU71tM"/>
+<div class="absolute inset-0 bg-white/50 backdrop-blur-[1px]"></div>
+</div>
+<div class="relative z-10 text-center px-5">
+<h2 class="font-display-lg text-3xl mb-8 text-primary">Define Your Environment.</h2>
+<button class="w-full max-w-[280px] py-5 bg-primary text-on-primary font-label-lg text-label-lg uppercase tracking-[0.2em] active:scale-95 transition-transform">
+                    Begin Consultation
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low px-5 py-16 border-t border-outline-variant">
+<div class="flex flex-col space-y-12">
+<div>
+<div class="font-display-lg text-2xl text-primary mb-6">LUMINA INTERIORS</div>
+<p class="font-body-md text-sm text-on-surface-variant max-w-[260px] leading-relaxed mb-8">
+                    A boutique design collective dedicated to the intersection of architectural rigor and sensory luxury.
+                </p>
+<div class="flex space-x-6">
+<a class="text-on-surface-variant uppercase font-label-sm tracking-widest text-[10px]" href="#">Instagram</a>
+<a class="text-on-surface-variant uppercase font-label-sm tracking-widest text-[10px]" href="#">LinkedIn</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div>
+<h5 class="font-label-lg text-label-sm text-primary mb-4 uppercase tracking-widest">Connect</h5>
+<ul class="space-y-3">
+<li><a class="font-body-md text-sm text-on-surface-variant" href="#">Inquire</a></li>
+<li><a class="font-body-md text-sm text-on-surface-variant" href="#">Studio</a></li>
+<li><a class="font-body-md text-sm text-on-surface-variant" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-lg text-label-sm text-primary mb-4 uppercase tracking-widest">Legal</h5>
+<ul class="space-y-3">
+<li><a class="font-body-md text-sm text-on-surface-variant" href="#">Privacy</a></li>
+<li><a class="font-body-md text-sm text-on-surface-variant" href="#">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/30">
+<p class="font-label-sm text-[10px] text-on-surface-variant opacity-60 uppercase tracking-tighter">
+                    © 2024 LUMINA INTERIORS. ARCHITECTURAL PRECISION.
+                </p>
+</div>
+</div>
+</footer>
+<script>
+        const openBtn = document.getElementById('open-menu');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        openBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden-menu');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden-menu');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden-menu');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Simple scroll header shrink
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('h-16');
+                nav.classList.remove('h-20');
+            } else {
+                nav.classList.add('h-20');
+                nav.classList.remove('h-16');
+            }
+        });
+    </script>
+</body></html>

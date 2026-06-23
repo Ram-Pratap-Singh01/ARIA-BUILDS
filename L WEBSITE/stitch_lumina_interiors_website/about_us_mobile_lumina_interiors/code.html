@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About | LUMINA INTERIORS</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f4f3f3",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efeded",
+                    "surface": "#faf9f9",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-surface": "#1b1c1c",
+                    "primary-container": "#1c1b1b",
+                    "inverse-on-surface": "#f2f0f0",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-fixed": "#1c1c19",
+                    "tertiary-fixed-dim": "#c9c6c2",
+                    "on-tertiary-fixed-variant": "#474743",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface-container-high": "#e9e8e8",
+                    "outline-variant": "#c4c7c7",
+                    "surface-bright": "#faf9f9",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#745c00",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-secondary-fixed-variant": "#574500",
+                    "tertiary-fixed": "#e5e2dd",
+                    "surface-container-highest": "#e3e2e2",
+                    "secondary-container": "#fed65b",
+                    "background": "#faf9f9",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-dim": "#dbdad9",
+                    "surface-tint": "#5f5e5e",
+                    "primary": "#000000",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#1c1b1b",
+                    "primary-fixed": "#e5e2e1",
+                    "inverse-primary": "#c8c6c5",
+                    "on-primary-container": "#858383",
+                    "surface-variant": "#e3e2e2",
+                    "tertiary-container": "#1c1c19",
+                    "inverse-surface": "#2f3031",
+                    "on-tertiary-container": "#858480",
+                    "tertiary": "#000000",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffe088",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1c",
+                    "secondary": "#735c00",
+                    "outline": "#747878"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "unit": "8px",
+                    "section-gap": "120px",
+                    "gutter": "32px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Montserrat"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Montserrat"],
+                    "label-lg": ["Montserrat"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .mask-image-reveal {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mask-image-reveal.visible {
+            clip-path: inset(0 0 0 0);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-container selection:text-on-secondary-container overflow-x-hidden">
+<!-- TopNavBar Component -->
+<header class="bg-surface fixed full-width top-0 z-50 border-b border-outline-variant">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-16 md:h-20">
+<div class="font-display-lg text-xl md:text-headline-md tracking-tighter text-primary">LUMINA INTERIORS</div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Portfolio</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Services</a>
+<a class="font-label-lg text-label-lg text-primary border-b-2 border-primary pb-1" href="#">About</a>
+</div>
+<button class="bg-primary text-on-primary px-4 md:px-8 py-2 md:py-3 font-label-lg text-sm md:text-label-lg transition-transform duration-200 active:scale-95">
+            Inquire
+        </button>
+</nav>
+</header>
+<main class="pt-16 md:pt-20">
+<!-- Hero Section / Brand Statement -->
+<section class="min-h-screen md:min-h-[716px] flex flex-col justify-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-12 md:py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter items-center">
+<div class="md:col-span-8 reveal-on-scroll">
+<span class="font-label-lg text-label-sm md:text-label-lg text-secondary uppercase tracking-[0.2em] mb-4 md:mb-6 block">About the Studio</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 md:mb-8 leading-tight">
+                    ARCHITECTURAL PRECISION IN EVERY DETAIL.
+                </h1>
+</div>
+<div class="md:col-span-4 reveal-on-scroll" style="transition-delay: 200ms;">
+<p class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-sm">
+                    Lumina Interiors was founded on the belief that beauty is a byproduct of mathematical accuracy and artistic restraint.
+                </p>
+</div>
+</div>
+<!-- Hero Aesthetic Image -->
+<div class="mt-12 md:mt-16 h-[300px] md:h-[500px] w-full overflow-hidden mask-image-reveal">
+<img alt="Interior architecture detail" class="w-full h-full object-cover grayscale-[20%] brightness-95" data-alt="A sophisticated, high-end interior space featuring a minimalist architectural living room with floor-to-ceiling windows. The room is bathed in soft, natural morning light, highlighting the clean lines of charcoal-grey bespoke furniture and champagne-colored marble floors. The aesthetic is extremely quiet luxury, emphasizing negative space and editorial composition within a 1280px grid structure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxMSp6jK9F2rwIMUTPgjpajfjys5vKc81TUlM3VzX1EN6X3gwfbMqxf3lIH8Mx5yz5owXDg-HPIB_teRCdySQ7alpOU4CnvCnxYScRkrTRpX22dqwNnO5ezdArGZiIc6wL2X7TovH0HzoV3iZOHeaKUhfnvf_qD6GQBP9PAs9EMXz0m1unV2qmERAWcCccARRANIRECA1PxxO4pFNU3Xg0pLxEldwigNq3_wSQf2s_8dqG75MLwAx3JAS7xcleS_yi9b9zGhBnChI"/>
+</div>
+</section>
+<!-- Studio History / Philosophy -->
+<section class="bg-surface-container-low py-12 md:py-section-gap">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
+<div class="reveal-on-scroll order-2 md:order-1">
+<img alt="Material textures" class="w-full aspect-[4/5] object-cover grayscale" data-alt="A macro detail shot of high-quality architectural materials, including raw concrete, brushed brass, and dark oak wood. The lighting is dramatic with deep shadows and sharp highlights, emphasizing the textures and professional precision of the studio's craft. The image follows a strict minimalist aesthetic consistent with a luxury interior design studio brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX_YV7O7JE-oSt1iT0aUa_mzEnyFfT8r3KovNLhudHlMUx9LYb03RzYP_hBrNhAmNu3hkY8fWkewwJ5azdFdCZikeAtUrgjPnCd5NF1RIfJTgiwPALi7crTWego8-BGf392nKYmwOpxokJLoGSKGTJplhnPjWaF4IQ-BEdfW5p2FAGv43VGqtGcbUGV1v_FUBgZDOYyrJZMbJzN0azVjrTQAxKwMc1XARlbQO0tNa091YaKD5Nn4ndVVoAe0x5YqdUZkPDLGaRA60"/>
+</div>
+<div class="reveal-on-scroll order-1 md:order-2" style="transition-delay: 200ms;">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg mb-6 md:mb-8">A Decade of Refinement</h2>
+<div class="space-y-6 font-body-md text-on-surface-variant">
+<p>
+                            Founded in 2014, Lumina Interiors has evolved from a boutique atelier to a multi-disciplinary studio. We specialize in residential and commercial spaces that demand more than just aesthetics—they demand structural integrity and a narrative soul.
+                        </p>
+<p>
+                            Our process is rigorous. We begin with the skeleton of a space, ensuring that the fundamental geometry is balanced before a single material is selected.
+                        </p>
+<div class="pt-6 md:pt-8 flex gap-8 md:gap-12">
+<div>
+<span class="block font-display-lg text-4xl md:text-headline-lg text-primary">150+</span>
+<span class="font-label-sm text-[10px] md:text-label-sm uppercase tracking-widest text-on-surface-variant">Projects Completed</span>
+</div>
+<div>
+<span class="block font-display-lg text-4xl md:text-headline-lg text-primary">12</span>
+<span class="font-label-sm text-[10px] md:text-label-sm uppercase tracking-widest text-on-surface-variant">Design Awards</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Meet the Team Section -->
+<section class="py-12 md:py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-12 md:mb-20 reveal-on-scroll">
+<span class="font-label-lg text-label-sm md:text-label-lg text-secondary uppercase tracking-[0.2em] mb-4 block">The Visionaries</span>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg">Meet the Team</h2>
+</div>
+<!-- Team Grid - Asymmetric Layout (Desktop) / Stacked (Mobile) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-gutter">
+<!-- Member 1 -->
+<div class="reveal-on-scroll group" style="transition-delay: 100ms;">
+<div class="relative overflow-hidden mb-6 aspect-[3/4]">
+<img alt="Elena Vance" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="A professional headshot of a woman in her 40s with a sharp, modern haircut, wearing a minimalist black blazer. The background is a clean, neutral architectural space with soft ambient lighting. The mood is confident, sophisticated, and professional, mirroring the luxury brand identity of an elite interior design studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0FSCG4wENWz2ruLSh-w1cN0ZjhNAPYJKmxXAsvzYsBGv83akEiLJ4nSpGtq1vezwN3BFMGD9NdoTekLLKr_BjfFSyRCt7hErtHZbX-AnY668tcoO-MubcIiFrzFpoZ2CjNXH5MLVGROP2dVRKHfcp3xga3uTfGQWOlMsxteihAmkibeFhqpoMFq8VDPIp92-lsqF9m0aAgSBgfm-LGi0XQ52GYruOSLiVCYAdqYhZwtl7bH2tNtNccl0ftc1M9MdM8bhRdxBsqH8"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-headline-md text-2xl md:text-headline-md text-primary">Elena Vance</h3>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Founder &amp; Principal Architect</p>
+</div>
+<!-- Member 2 -->
+<div class="reveal-on-scroll group md:translate-y-12" style="transition-delay: 200ms;">
+<div class="relative overflow-hidden mb-6 aspect-[3/4]">
+<img alt="Marcus Thorne" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="A professional headshot of a man in his late 30s with groomed facial hair, wearing a high-quality charcoal knit sweater. He is positioned in a sunlit architectural studio with drafting tools in the background. The aesthetic is refined and editorial, featuring high-key lighting and a palette of warm greys and blacks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfVosn__zQg5jj4GIDKnM3VQdzzcanqPO6Zk2Q4nboQyvphtyw2sm44UcRqgJ8O00DEgP1qa_Xln9xdPn2nw6y2YFLVguhgHia_XgG0TOgvdyITHLGU6oDuO_bnUxiVoj7jNnJE7UdNq89gv7WvHMYyXKIRJgehSuUtjmYhxUbwmwDerzEQyZrV6aakrnVoDIzJ_kr3JKI2_ePt4cZgJrFSkkhvMZMjg_1JfXdNMWc6GD-3SJTgDXXsi3cKivOHIytwzukyY2zrQU"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-headline-md text-2xl md:text-headline-md text-primary">Marcus Thorne</h3>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Lead Interior Designer</p>
+</div>
+<!-- Member 3 -->
+<div class="reveal-on-scroll group" style="transition-delay: 300ms;">
+<div class="relative overflow-hidden mb-6 aspect-[3/4]">
+<img alt="Sophia Chen" class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105" data-alt="A professional headshot of a woman in her early 30s with an elegant, minimalist aesthetic. She is wearing a simple silk blouse in a champagne tone. The lighting is soft and flattering, coming from the side to create gentle depth. The setting is a minimalist office with clean white walls and a hint of a green plant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyhuliCW8dlEoJXr8Ti3kDhOwyywbm0WWyMRMB2GOscHXOhxe9Seykv3txaFU73q1nWrnicUrc1neu9-Yiza10T5bawd6DS3POtWq4bjF0N-UKJJBzSDRhjWXyJLlI9z7yk9gBe0Y5o_g7TPweD-yqn5LgK66c0dUsa133dNWu1jsVSdcvUsCSaqoY7nPORcETLezDJnO_Zu1I0l-pkmqsSKtngCaNjKzuLLP__RcIKxr4G7zh68DaQh9bwFsigsVnJWQLIwMUawM"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</div>
+<h3 class="font-headline-md text-2xl md:text-headline-md text-primary">Sophia Chen</h3>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-1">Head of Materiality</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-12 md:py-section-gap bg-primary text-on-primary">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center reveal-on-scroll">
+<h2 class="font-display-lg text-headline-md md:text-headline-lg mb-6 md:mb-8">Ready to define your space?</h2>
+<p class="font-body-lg text-body-md md:text-body-lg text-on-primary-container max-w-2xl mx-auto mb-8 md:mb-12">
+                Our team is currently accepting commissions for the upcoming season. Let's discuss your vision.
+            </p>
+<button class="bg-surface text-primary px-8 md:px-12 py-3 md:py-4 font-label-lg text-sm md:text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-all duration-300">
+                Book a Consultation
+            </button>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container-low dark:bg-surface-container-high border-t border-outline-variant py-12 md:py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-2">
+<div class="font-display-lg text-xl md:text-headline-md text-primary mb-4 md:mb-6">LUMINA INTERIORS</div>
+<p class="font-body-md text-sm md:text-body-md text-on-surface-variant max-w-sm mb-6 md:mb-8">
+                © 2024 LUMINA INTERIORS. ARCHITECTURAL PRECISION IN EVERY DETAIL.
+            </p>
+</div>
+<div class="grid grid-cols-2 md:block gap-8">
+<div>
+<h4 class="font-label-lg text-label-sm md:text-label-lg text-primary mb-4 md:mb-6 uppercase tracking-widest">Connect</h4>
+<ul class="space-y-3 md:space-y-4 font-label-sm text-label-sm text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#">Instagram</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">LinkedIn</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Pinterest</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-lg text-label-sm md:text-label-lg text-primary mb-4 md:mb-6 uppercase tracking-widest">Legal</h4>
+<ul class="space-y-3 md:space-y-4 font-label-sm text-label-sm text-on-surface-variant">
+<li><a class="hover:text-secondary transition-colors" href="#">Terms</a></li>
+<li><a class="hover:text-secondary transition-colors" href="#">Privacy</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Reveal elements on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-on-scroll, .mask-image-reveal').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Hover interactions for team members (Only for non-touch devices ideally, but kept as is for web feel)
+    document.querySelectorAll('.group').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            if (window.innerWidth >= 768) {
+                el.style.transform = 'translateY(-10px)';
+            }
+        });
+        el.addEventListener('mouseleave', () => {
+            if (window.innerWidth >= 768) {
+                if (el.classList.contains('md:translate-y-12')) {
+                    el.style.transform = 'translateY(48px)';
+                } else {
+                    el.style.transform = 'translateY(0)';
+                }
+            } else {
+                el.style.transform = 'translateY(0)';
+            }
+        });
+    });
+</script>
+</body></html>
