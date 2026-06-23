@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aria Interiors - Luxurious, modern residential and commercial interior design services in New Delhi. Where spaces tell stories.">
+    <title>Aria Interiors | Luxury Interior Design New Delhi</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <style>
+        /* --- DESIGN SYSTEM & CUSTOM VARIABLES --- */
+        :root {
+            --bg-color: #FAF8F5;
+            --text-color: #1C1C1C;
+            --accent-gold: #C9A84C;
+            --accent-gold-hover: #B08F38;
+            --charcoal-dark: #121212;
+            --charcoal-light: #2A2A2A;
+            --white: #FFFFFF;
+            --gray-light: #F0EDE9;
+            --gray-medium: #8A857D;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow-soft: 0 4px 30px rgba(0, 0, 0, 0.03);
+            --shadow-medium: 0 10px 40px rgba(28, 28, 28, 0.08);
+            --shadow-glass: 0 8px 32px 0 rgba(28, 28, 28, 0.05);
+            --font-headings: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            letter-spacing: 0.03em;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-headings);
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: 0.02em;
+        }
+
+        p {
+            font-weight: 300;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        input, select, textarea, button {
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+        }
+
+        button {
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        /* --- ANIMATIONS & REVEALS --- */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--charcoal-dark);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .preloader-logo {
+            font-family: var(--font-headings);
+            font-size: 2.5rem;
+            color: var(--white);
+            letter-spacing: 0.5em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: preloaderLogoAnim 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .preloader-line-container {
+            width: 150px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preloader-line {
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gold);
+            position: absolute;
+            left: -100%;
+            animation: preloaderLineAnim 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+        }
+
+        @keyframes preloaderLogoAnim {
+            0% {
+                opacity: 0;
+                transform: translateY(15px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes preloaderLineAnim {
+            0% {
+                left: -100%;
+            }
+            50% {
+                left: 0;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.1rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border-radius: 0;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--white);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .btn-gold:hover::before {
+            left: 100%;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-hover);
+            border-color: var(--accent-gold-hover);
+            box-shadow: 0 8px 24px rgba(201, 168, 76, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--white);
+            color: var(--white);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--text-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-charcoal {
+            background-color: var(--text-color);
+            color: var(--white);
+            border: 1px solid var(--text-color);
+        }
+
+        .btn-charcoal:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            box-shadow: 0 8px 24px rgba(28, 28, 28, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 1.8rem 0;
+        }
+
+        header.scrolled {
+            background-color: rgba(250, 248, 245, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 1.1rem 0;
+            box-shadow: var(--shadow-glass);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-headings);
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            color: var(--white);
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled .logo {
+            color: var(--text-color);
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.85);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+        }
+
+        header.scrolled .nav-links a {
+            color: rgba(28, 28, 28, 0.8);
+        }
+
+        header.scrolled .nav-links a:hover,
+        header.scrolled .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        header.scrolled .nav-links a::after {
+            background-color: var(--accent-gold);
+        }
+
+        /* Mobile Hamburger */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 25px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 1010;
+        }
+
+        .burger-menu span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled .burger-menu span {
+            background-color: var(--text-color);
+        }
+
+        .burger-menu.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+            background-color: var(--text-color) !important;
+        }
+
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-menu.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+            background-color: var(--text-color) !important;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            background: url('https://picsum.photos/1920/1080?random=1') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(18, 18, 18, 0.75) 0%, rgba(28, 28, 28, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            padding-top: 5rem;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            display: block;
+            font-weight: 700;
+            animation: fadeInUpAnim 1s ease forwards;
+        }
+
+        .hero-content h1 {
+            font-size: 4.25rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            animation: fadeInUpAnim 1.2s ease forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 600px;
+            line-height: 1.8;
+            font-weight: 300;
+            animation: fadeInUpAnim 1.4s ease forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUpAnim 1.6s ease forwards;
+        }
+
+        @keyframes fadeInUpAnim {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        .about-image-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80%;
+            height: 80%;
+            border: 2px solid var(--accent-gold);
+            z-index: 1;
+            pointer-events: none;
+            transition: var(--transition-slow);
+        }
+
+        .about-image-wrapper:hover::after {
+            transform: translate(15px, 15px);
+        }
+
+        .about-image {
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--charcoal-light);
+            margin-bottom: 1.8rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.25rem;
+            font-family: var(--font-headings);
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gray-medium);
+            font-weight: 700;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio-filters {
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gray-medium);
+            border-bottom: 2px solid transparent;
+            font-weight: 700;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--text-color);
+            border-bottom-color: var(--accent-gold);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: var(--transition-slow);
+            background-color: var(--charcoal-dark);
+        }
+
+        /* Horizontal/vertical spans to create an elegant masonry feel */
+        .project-card.wide {
+            grid-column: span 2;
+        }
+
+        .project-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transition: var(--transition-slow);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(18, 18, 18, 0.9) 0%, rgba(18, 18, 18, 0.3) 60%, rgba(18, 18, 18, 0.1) 100%);
+            z-index: 2;
+            opacity: 0.85;
+            transition: var(--transition-smooth);
+        }
+
+        .project-content {
+            position: relative;
+            z-index: 3;
+            padding: 2.5rem;
+            color: var(--white);
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+        }
+
+        .project-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .project-btn {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--white);
+            font-weight: 700;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .project-btn svg {
+            margin-left: 8px;
+            fill: var(--white);
+            transition: var(--transition-smooth);
+        }
+
+        /* Hover states */
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.08);
+        }
+
+        .project-card:hover::after {
+            opacity: 0.95;
+        }
+
+        .project-card:hover .project-content {
+            transform: translateY(0);
+        }
+
+        .project-card:hover .project-btn {
+            opacity: 1;
+        }
+
+        .project-btn:hover {
+            color: var(--accent-gold);
+        }
+
+        .project-btn:hover svg {
+            fill: var(--accent-gold);
+            transform: translateX(5px);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 4rem 2.5rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--gray-light);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+            border-color: transparent;
+        }
+
+        .service-card:hover::after {
+            width: 100%;
+        }
+
+        .service-icon-wrapper {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+            width: 60px;
+            background-color: rgba(201, 168, 76, 0.08);
+            border-radius: 50%;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-icon-wrapper {
+            background-color: var(--accent-gold);
+        }
+
+        .service-icon-wrapper svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-icon-wrapper svg {
+            fill: var(--white);
+        }
+
+        .service-title {
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-color);
+        }
+
+        .service-description {
+            font-size: 0.95rem;
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .service-link {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            color: var(--text-color);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .service-link svg {
+            margin-left: 6px;
+            width: 14px;
+            height: 14px;
+            fill: var(--text-color);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-link {
+            color: var(--accent-gold);
+        }
+
+        .service-card:hover .service-link svg {
+            fill: var(--accent-gold);
+            transform: translateX(4px);
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        #testimonials {
+            background-color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 420px; /* fixed height constraints layout changes */
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        visibility 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        .client-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 3px solid var(--bg-color);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .rating {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .rating svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--accent-gold);
+        }
+
+        .quote-text {
+            font-family: var(--font-headings);
+            font-size: 1.75rem;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            font-style: italic;
+            position: relative;
+        }
+
+        .client-info {
+            font-weight: 700;
+        }
+
+        .client-name {
+            font-size: 1rem;
+            color: var(--text-color);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: block;
+        }
+
+        .client-project {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.2rem;
+            display: block;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--gray-light);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .dot.active {
+            background-color: var(--accent-gold);
+            transform: scale(1.3);
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 6rem;
+        }
+
+        .contact-info-column h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-desc {
+            color: var(--gray-medium);
+            margin-bottom: 3.5rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-item-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(201, 168, 76, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent-gold);
+        }
+
+        .contact-item-detail h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.4rem;
+            color: var(--text-color);
+        }
+
+        .contact-item-detail p,
+        .contact-item-detail a {
+            font-size: 1rem;
+            color: var(--gray-medium);
+        }
+
+        .contact-item-detail a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--white);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--gray-light);
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-color);
+            transition: var(--transition-smooth);
+        }
+
+        .social-btn:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .social-btn:hover svg {
+            fill: var(--white);
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background-color: var(--white);
+            padding: 4rem 3.5rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--gray-light);
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .contact-form h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--gray-light);
+            color: var(--text-color);
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            border-bottom-color: var(--accent-gold);
+        }
+
+        /* Floating Label styling */
+        .form-label {
+            position: absolute;
+            top: 0.8rem;
+            left: 0;
+            color: var(--gray-medium);
+            font-weight: 300;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* Active / focused states for label */
+        .form-control:focus ~ .form-label,
+        .form-control:not(:placeholder-shown) ~ .form-label {
+            top: -12px;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='%23C9A84C' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 0px center;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: none;
+        }
+
+        /* Map styling */
+        .map-wrapper {
+            margin-top: 5rem;
+            height: 350px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--gray-light);
+            filter: grayscale(1);
+            transition: var(--transition-smooth);
+        }
+
+        .map-wrapper:hover {
+            filter: grayscale(0);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--charcoal-dark);
+            color: var(--white);
+            padding: 6rem 0 3rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 4rem;
+            margin-bottom: 5rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .footer-logo {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+
+        .footer-tagline {
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .footer-newsletter p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 0.9rem 1.2rem;
+            background-color: var(--charcoal-light);
+            border: 1px solid var(--charcoal-light);
+            color: var(--white);
+            font-size: 0.85rem;
+        }
+
+        .newsletter-btn {
+            background-color: var(--accent-gold);
+            color: var(--white);
+            padding: 0 1.5rem;
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--accent-gold-hover);
+        }
+
+        .newsletter-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray-medium);
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* --- INTERACTIVE MODALS --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(18, 18, 18, 0.9);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background-color: var(--bg-color);
+            width: 100%;
+            max-width: 1000px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-medium);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--white);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-light);
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--text-color);
+        }
+
+        .modal-close:hover {
+            background-color: var(--accent-gold);
+            transform: rotate(90deg);
+        }
+
+        .modal-close:hover svg {
+            fill: var(--white);
+        }
+
+        /* Project Modal Inner Details */
+        .modal-img-container {
+            height: 450px;
+            width: 100%;
+            position: relative;
+        }
+
+        .modal-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 4rem;
+        }
+
+        .modal-header-meta {
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-desc-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .modal-info-block h4 {
+            font-size: 1.15rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .modal-info-block p {
+            color: var(--charcoal-light);
+            margin-bottom: 2rem;
+        }
+
+        .modal-meta-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            background-color: var(--white);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--gray-light);
+        }
+
+        .modal-meta-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--gray-light);
+            padding-bottom: 0.8rem;
+        }
+
+        .modal-meta-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .modal-meta-label {
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gray-medium);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .modal-meta-value {
+            color: var(--text-color);
+        }
+
+        /* Color palette list in modals */
+        .color-palette-dots {
+            display: flex;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- FLOATING UTILITIES --- */
+        .floating-container-right {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+
+        .floating-container-left {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 999;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: var(--white);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .whatsapp-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid #25D366;
+            animation: pulseWave 2s infinite;
+            z-index: -1;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: var(--white);
+        }
+
+        /* Consultation Button */
+        .consultation-pill-btn {
+            background-color: var(--accent-gold);
+            color: var(--white);
+            padding: 0.9rem 1.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            box-shadow: 0 4px 15px rgba(201, 168, 76, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .consultation-pill-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--white);
+        }
+
+        .consultation-pill-btn:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.5);
+        }
+
+        /* Back to top button */
+        .back-to-top-btn {
+            background-color: var(--white);
+            color: var(--text-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .back-to-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top-btn:hover {
+            background-color: var(--text-color);
+            color: var(--white);
+            border-color: var(--text-color);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        @keyframes pulseWave {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Success Toast Notification */
+        .toast-notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background-color: var(--white);
+            border-left: 4px solid var(--accent-gold);
+            box-shadow: var(--shadow-medium);
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 3000;
+            transform: translateX(120%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast-notification.active {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: rgba(201, 168, 76, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toast-icon svg {
+            width: 12px;
+            height: 12px;
+            fill: var(--accent-gold);
+        }
+
+        .toast-text h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .toast-text p {
+            font-size: 0.8rem;
+            color: var(--gray-medium);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 1100px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 320px;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 3rem;
+                box-shadow: var(--shadow-medium);
+                transition: var(--transition-smooth);
+                z-index: 1005;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                color: var(--text-color);
+                font-size: 1.1rem;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: var(--accent-gold);
+            }
+
+            .burger-menu {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .about-image img {
+                height: 450px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-card.wide {
+                grid-column: span 1;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 5rem;
+            }
+
+            .modal-desc-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .modal-body {
+                padding: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+
+            .section-padding {
+                padding: 5rem 0;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.05rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-form-wrapper {
+                padding: 3rem 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-row .form-group {
+                margin-bottom: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .modal-box {
+                max-height: 90vh;
+            }
+
+            .modal-img-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-logo">ARIA</div>
+        <div class="preloader-line-container">
+            <div class="preloader-line"></div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#home" class="logo">ARIA<span>.</span></a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="burger-menu" id="burger-menu" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTENT -->
+    <main>
+        
+        <!-- HERO SECTION -->
+        <section id="home">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-tagline">Where Spaces Tell Stories</span>
+                    <h1>Crafting Interiors That Breathe Life</h1>
+                    <p>Luxury residential and commercial interior design based in New Delhi, tailored to elevate your everyday living experience.</p>
+                    <div class="hero-buttons">
+                        <a href="#portfolio" class="btn btn-gold">View Portfolio</a>
+                        <a href="#contact" class="btn btn-outline trigger-consultation">Get a Free Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image-wrapper reveal-element">
+                        <div class="about-image">
+                            <img src="https://picsum.photos/800/1000?random=2" alt="Aria Interiors Workspace Design">
+                        </div>
+                    </div>
+                    <div class="about-content reveal-element delay-200">
+                        <span class="section-subtitle">Our Philosophy</span>
+                        <h2 class="section-title" style="text-align: left; display: block; margin-bottom: 2rem;">Aria Interiors</h2>
+                        <h3>Designing Spaces, Redefining Lifestyles</h3>
+                        <p>Founded on the core philosophy that spaces should tell unique personal stories, Aria Interiors merges modern luxury with functional brilliance. Based in the heart of New Delhi, we create architectural narratives that balance light, materials, and volumes to generate an atmosphere of understated elegance.</p>
+                        <p>With over a decade of hands-on experience, our team approaches each residential and commercial project with meticulous attention to detail. We believe that true interior design goes beyond aesthetics—it is a tailored response to human behavior, environment, and aspiration.</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-number">150+</span>
+                                <span class="stat-label">Projects Completed</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">10+</span>
+                                <span class="stat-label">Years Experience</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">30+</span>
+                                <span class="stat-label">Design Awards</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO SECTION -->
+        <section id="portfolio" class="section-padding" style="background-color: var(--white);">
+            <div class="container">
+                <div class="section-header reveal-element">
+                    <span class="section-subtitle">Featured Works</span>
+                    <h2 class="section-title">Our Project Portfolio</h2>
+                </div>
+
+                <div class="portfolio-filters reveal-element delay-100">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="residential">Residential</button>
+                    <button class="filter-btn" data-filter="commercial">Commercial</button>
+                    <button class="filter-btn" data-filter="hospitality">Hospitality</button>
+                </div>
+
+                <div class="portfolio-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card reveal-element" data-category="residential" data-project-id="1">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/800/600?random=3" alt="The Sovereign Penthouse">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Residential</span>
+                            <h3 class="project-title">The Sovereign Penthouse</h3>
+                            <button class="project-btn open-project-modal">
+                                View Project 
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card wide reveal-element delay-100" data-category="commercial" data-project-id="2">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/800/600?random=4" alt="Nova Heights HQ">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Commercial</span>
+                            <h3 class="project-title">Nova Heights Corporate HQ</h3>
+                            <button class="project-btn open-project-modal">
+                                View Project 
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card reveal-element delay-200" data-category="hospitality" data-project-id="3">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/800/600?random=5" alt="The Amber Lounge">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Hospitality</span>
+                            <h3 class="project-title">The Amber Lounge</h3>
+                            <button class="project-btn open-project-modal">
+                                View Project 
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card wide reveal-element" data-category="residential" data-project-id="4">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/800/600?random=6" alt="Serenity Villa">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Residential</span>
+                            <h3 class="project-title">Serenity Villa</h3>
+                            <button class="project-btn open-project-modal">
+                                View Project 
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card reveal-element delay-100" data-category="commercial" data-project-id="5">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/800/600?random=7" alt="Aura Wellness Center">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Commercial</span>
+                            <h3 class="project-title">Aura Wellness Center</h3>
+                            <button class="project-btn open-project-modal">
+                                View Project 
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-card reveal-element delay-200" data-category="hospitality" data-project-id="6">
+                        <div class="project-image">
+                            <img src="https://picsum.photos/800/600?random=8" alt="Grand Hyatt Suite">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Hospitality</span>
+                            <h3 class="project-title">Grand Hyatt Boutique Suite</h3>
+                            <button class="project-btn open-project-modal">
+                                View Project 
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="section-padding">
+            <div class="container">
+                <div class="section-header reveal-element">
+                    <span class="section-subtitle">What We Offer</span>
+                    <h2 class="section-title">Design Services</h2>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card reveal-element">
+                        <div class="service-icon-wrapper">
+                            <!-- House SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M19 9.3V4h-3v2.6L12 3 2 12h3v8h5v-6h4v6h5v-8h3L19 9.3z"/></svg>
+                        </div>
+                        <h3 class="service-title">Residential Design</h3>
+                        <p class="service-description">Tailor-made luxury homes that match your personality. We design elegant kitchens, serene bedrooms, and warm living rooms crafted for your sanctuary.</p>
+                        <a href="#contact" class="service-link trigger-consultation">
+                            Learn More 
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card reveal-element delay-100">
+                        <div class="service-icon-wrapper">
+                            <!-- Corporate Office Building SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm8 12h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2z"/></svg>
+                        </div>
+                        <h3 class="service-title">Commercial Spaces</h3>
+                        <p class="service-description">Transforming commercial environments into high-performing office layouts, concept showrooms, and boutique retail establishments that amplify brands.</p>
+                        <a href="#contact" class="service-link trigger-consultation">
+                            Learn More 
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card reveal-element delay-200">
+                        <div class="service-icon-wrapper">
+                            <!-- Ruler / Drafting Space SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M17 5H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-5 12H9v-3H7v3H5v-5h7v5zm5-4h-3V9h-2v4H9V7h8v6zM22 9h-2v6h2v-6z"/></svg>
+                        </div>
+                        <h3 class="service-title">Space Planning</h3>
+                        <p class="service-description">Optimizing layouts with spatial flow matrices. We plan furniture positioning, partition placements, and interior circulatory paths for fluid movement.</p>
+                        <a href="#contact" class="service-link trigger-consultation">
+                            Learn More 
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card reveal-element delay-300">
+                        <div class="service-icon-wrapper">
+                            <!-- Laptop with 3D cube model SVG -->
+                            <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6zm8 1l4 2.3v4.7l-4 2.3-4-2.3V9.3L12 7zm0 1.8L9.5 10.3v2.8L12 14.5l2.5-1.4v-2.8L12 8.8z"/></svg>
+                        </div>
+                        <h3 class="service-title">3D Visualization</h3>
+                        <p class="service-description">Immersive photorealistic renders before build. Visualize textures, materials, and bespoke lighting with precision-modeled scale layouts.</p>
+                        <a href="#contact" class="service-link trigger-consultation">
+                            Learn More 
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="testimonials" class="section-padding">
+            <div class="container">
+                <div class="section-header reveal-element">
+                    <span class="section-subtitle">Client Reviews</span>
+                    <h2 class="section-title">What Clients Say</h2>
+                </div>
+
+                <div class="testimonials-wrapper reveal-element delay-100">
+                    <div class="carousel-container" id="carousel-container">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide active" data-slide="0">
+                            <img src="https://picsum.photos/150/150?random=12" alt="Rohan Malhotra" class="client-img">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            </div>
+                            <blockquote class="quote-text">"Aria Interiors completely transformed our penthouse into a modern masterpiece. The balance of off-white textures and gold highlights created a space that feels incredibly open and luxurious."</blockquote>
+                            <div class="client-info">
+                                <span class="client-name">Rohan Malhotra</span>
+                                <span class="client-project">Sovereign Penthouse Project</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide" data-slide="1">
+                            <img src="https://picsum.photos/150/150?random=13" alt="Priya Sharma" class="client-img">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            </div>
+                            <blockquote class="quote-text">"The workspace design they planned for our corporate HQ has significantly improved team collaborations. Outstanding space planning and biophilic integration throughout."</blockquote>
+                            <div class="client-info">
+                                <span class="client-name">Priya Sharma</span>
+                                <span class="client-project">Nova Heights Corporate Office</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide" data-slide="2">
+                            <img src="https://picsum.photos/150/150?random=14" alt="Kabir Mehta" class="client-img">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            </div>
+                            <blockquote class="quote-text">"They are absolute visualizers! The 3D models matched the final build perfectly. The Amber Lounge has become our guests' favorite corner, thanks to their lighting layout."</blockquote>
+                            <div class="client-info">
+                                <span class="client-name">Kabir Mehta</span>
+                                <span class="client-project">The Amber Lounge Suite</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-dots" id="carousel-dots">
+                        <span class="dot active" data-slide-to="0"></span>
+                        <span class="dot" data-slide-to="1"></span>
+                        <span class="dot" data-slide-to="2"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section-padding" style="background-color: var(--white);">
+            <div class="container">
+                <div class="section-header reveal-element">
+                    <span class="section-subtitle">Get In Touch</span>
+                    <h2 class="section-title">Contact Us</h2>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Left column info -->
+                    <div class="contact-info-column reveal-element">
+                        <h3>Let's Collaborate On Your Space</h3>
+                        <p class="contact-desc">Ready to craft custom narratives in your spaces? Reach out to schedule a consultation with our interior architects. We'll outline your aesthetic preference, flow details, and spatial budget.</p>
+                        
+                        <div class="contact-methods">
+                            <!-- Phone -->
+                            <div class="contact-item">
+                                <div class="contact-item-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                                </div>
+                                <div class="contact-item-detail">
+                                    <h4>Call Us</h4>
+                                    <a href="tel:+919876543210">+91 98765 43210</a>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="contact-item">
+                                <div class="contact-item-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                                </div>
+                                <div class="contact-item-detail">
+                                    <h4>Email Us</h4>
+                                    <a href="mailto:hello@ariainteriors.com">hello@ariainteriors.com</a>
+                                </div>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="contact-item">
+                                <div class="contact-item-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                </div>
+                                <div class="contact-item-detail">
+                                    <h4>Design Studio</h4>
+                                    <p>Block B, Connaught Place, New Delhi, Delhi 110001</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media -->
+                        <div class="social-links">
+                            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m8.9 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+                            </a>
+                            <a href="https://pinterest.com" target="_blank" rel="noopener" class="social-btn" aria-label="Pinterest">
+                                <svg viewBox="0 0 24 24"><path d="M12.2 2C6.6 2 2.2 6.4 2.2 12c0 4.3 2.7 8 6.5 9.5-.1-.8-.2-2-.1-2.9l1.7-7.1s-.4-.9-.4-2.2c0-2 1.2-3.6 2.7-3.6 1.3 0 1.9 1 1.9 2.1 0 1.3-.8 3.2-1.3 5-1.5 6.3 3.1 11.4 9.3 11.4 5.6 0 9.8-5.9 9.8-14.3C22 6.3 17.6 2 12.2 2z"/></svg>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+                                <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1V12h3v3h-3v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right column form -->
+                    <div class="contact-form-wrapper reveal-element delay-200">
+                        <form class="contact-form" id="contact-form" novalidate>
+                            <h3>Send Us A Message</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="contact-name" class="form-control" placeholder=" " required>
+                                    <label for="contact-name" class="form-label">Full Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="contact-email" class="form-control" placeholder=" " required>
+                                    <label for="contact-email" class="form-label">Email Address</label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="tel" id="contact-phone" class="form-control" placeholder=" ">
+                                    <label for="contact-phone" class="form-label">Phone Number</label>
+                                </div>
+                                <div class="form-group">
+                                    <select id="contact-service" class="form-control" placeholder=" " required>
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="residential">Residential Design</option>
+                                        <option value="commercial">Commercial Spaces</option>
+                                        <option value="space-planning">Space Planning</option>
+                                        <option value="3d-viz">3D Visualization</option>
+                                    </select>
+                                    <label for="contact-service" class="form-label">Select Service</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <textarea id="contact-message" class="form-control" placeholder=" " required></textarea>
+                                <label for="contact-message" class="form-label">Message Details</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-charcoal btn-submit">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Google Maps Placeholder Iframe -->
+                <div class="map-wrapper reveal-element">
+                    <!-- Standard Grayscale Gridded Google Map for Connaught Place, New Delhi -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.9967268809424!2d77.216664!3d28.6304526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37e2a9b2b5%3A0x6b4c10ab877a5b3a!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1718974534567!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1 -->
+                <div class="footer-col">
+                    <div class="footer-logo">ARIA<span>.</span></div>
+                    <p class="footer-tagline">Luxurious residential and commercial architecture. We sculpt layouts that optimize spatial boundaries with sophisticated aesthetic finishes.</p>
+                </div>
+                
+                <!-- Col 2 -->
+                <div class="footer-col" style="padding-left: 2rem;">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#home" class="trigger-consultation">Consultation</a></li>
+                        <li><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp Chat</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <div class="footer-newsletter">
+                        <p>Subscribe to receive architectural designs, project walkthroughs, and texture studies.</p>
+                        <form class="newsletter-form" id="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your Email Address" aria-label="Email Address" required>
+                            <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+                                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aria Interiors. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE PROJECT DETAILS MODAL -->
+    <div class="modal-overlay" id="project-modal">
+        <div class="modal-box">
+            <button class="modal-close" id="close-project-modal" aria-label="Close Project Details">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <div class="modal-img-container">
+                <img id="modal-project-img" src="" alt="Project Image">
+            </div>
+            <div class="modal-body">
+                <div class="modal-header-meta">
+                    <span class="project-category" id="modal-project-category">Category</span>
+                    <h3 class="modal-title" id="modal-project-title">Project Name</h3>
+                </div>
+                <div class="modal-desc-grid">
+                    <div class="modal-info-block">
+                        <h4>Concept Overview</h4>
+                        <p id="modal-project-overview">Project concept details go here...</p>
+                        
+                        <h4>Challenges & Solutions</h4>
+                        <p id="modal-project-details">Project details regarding structural alignment, spacing, materials...</p>
+                    </div>
+                    <div>
+                        <ul class="modal-meta-list">
+                            <li>
+                                <span class="modal-meta-label">Location</span>
+                                <span class="modal-meta-value" id="modal-project-location">New Delhi</span>
+                            </li>
+                            <li>
+                                <span class="modal-meta-label">Completion Year</span>
+                                <span class="modal-meta-value" id="modal-project-year">2025</span>
+                            </li>
+                            <li>
+                                <span class="modal-meta-label">Area (sq ft)</span>
+                                <span class="modal-meta-value" id="modal-project-size">4,200</span>
+                            </li>
+                            <li>
+                                <span class="modal-meta-label">Color Palette</span>
+                                <div class="color-palette-dots" id="modal-project-palette">
+                                    <!-- Dynamic palette dots -->
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOK A CONSULTATION MODAL -->
+    <div class="modal-overlay" id="consultation-modal">
+        <div class="modal-box" style="max-width: 600px;">
+            <button class="modal-close" id="close-consultation-modal" aria-label="Close Booking Modal">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <div class="modal-body" style="padding: 3rem;">
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <span class="section-subtitle">Aria Interiors</span>
+                    <h3 class="modal-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Book A Consultation</h3>
+                    <p style="color: var(--gray-medium); font-size: 0.9rem;">Schedule your layout discussion session</p>
+                </div>
+                <form id="consultation-form" class="contact-form" style="margin-top: 2rem;" novalidate>
+                    <div class="form-group">
+                        <input type="text" id="book-name" class="form-control" placeholder=" " required>
+                        <label for="book-name" class="form-label">Full Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="book-email" class="form-control" placeholder=" " required>
+                        <label for="book-email" class="form-label">Email Address</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="book-phone" class="form-control" placeholder=" " required>
+                        <label for="book-phone" class="form-label">Phone Number</label>
+                    </div>
+                    <div class="form-row" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 2rem;">
+                        <div class="form-group">
+                            <input type="date" id="book-date" class="form-control" placeholder=" " required>
+                            <label for="book-date" class="form-label" style="top: -12px; font-size: 0.8rem; color: var(--accent-gold); font-weight: 700;">Select Date</label>
+                        </div>
+                        <div class="form-group">
+                            <select id="book-time" class="form-control" placeholder=" " required>
+                                <option value="" disabled selected hidden></option>
+                                <option value="morning">Morning (10 AM - 1 PM)</option>
+                                <option value="afternoon">Afternoon (2 PM - 5 PM)</option>
+                                <option value="evening">Evening (5 PM - 7 PM)</option>
+                            </select>
+                            <label for="book-time" class="form-label">Preferred Time</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-submit" style="width: 100%;">
+                        Book Consultation Session
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS TOAST -->
+    <div class="toast-notification" id="toast-success">
+        <div class="toast-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="toast-text">
+            <h4 id="toast-title">Message Sent</h4>
+            <p id="toast-message">We will contact you within 24 hours.</p>
+        </div>
+    </div>
+
+    <!-- FLOATING UTILITIES -->
+    <!-- Left Side: WhatsApp Button -->
+    <div class="floating-container-left">
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+            <!-- WhatsApp SVG Icon -->
+            <svg viewBox="0 0 24 24"><path d="M12.012 2c-5.506 0-9.97 4.46-9.97 9.963 0 1.76.458 3.477 1.328 4.985L2 22l5.22-.1.37-.22a9.907 9.907 0 0 0 4.423 1.05h.005c5.507 0 9.972-4.46 9.972-9.963 0-2.665-1.04-5.17-2.924-7.054A9.9 9.9 0 0 0 12.012 2zm0 2c2.128 0 4.13.828 5.637 2.336 1.507 1.507 2.336 3.51 2.336 5.627 0 4.403-3.585 7.986-7.986 7.986-1.5 0-2.97-.42-4.24-1.22l-.3-.19-3.13.62.63-3.05-.2-.33a7.923 7.923 0 0 1-1.18-4.22c0-4.402 3.585-7.986 7.986-7.986zm3.52 5.07c-.195-.1-.1.25-.79-.1-.2-.1-.7-.41-1.4-.73-.55-.25-.65-.1-.95.2-.2.25-.5.6-.6.75-.1.1-.25.15-.45.05a5.717 5.717 0 0 1-1.68-1.04c-.66-.58-1.1-1.3-1.23-1.52-.13-.22-.01-.34.09-.44.1-.09.2-.23.3-.35.1-.11.13-.2.2-.33.07-.14.03-.26-.02-.36s-.6-1.45-.82-1.99c-.21-.52-.45-.45-.62-.46-.16-.01-.35-.01-.54-.01-.19 0-.5.07-.76.36-.26.28-1 .98-1 2.39s1.03 2.78 1.17 2.97c.15.2 2.03 3.1 4.92 4.35.69.29 1.23.47 1.65.6.69.22 1.32.19 1.82.11.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.1-.26-.2-.46-.3z"/></svg>
+        </a>
+    </div>
+
+    <!-- Right Side: Booking Consultation and Back To Top -->
+    <div class="floating-container-right">
+        <button class="consultation-pill-btn trigger-consultation" aria-label="Book a Consultation">
+            <!-- Calendar Icon SVG -->
+            <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-8 4h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
+            Book Consultation
+        </button>
+        <button class="back-to-top-btn" id="back-to-top" aria-label="Back to Top">
+            <!-- Arrow Up SVG -->
+            <svg viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* --- 1. PRELOADER DISMISSAL --- */
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                    }, 800);
+                }, 1500); // Display preloader for 1.5 seconds
+            });
+
+            // Fallback in case load event does not fire (e.g. cached resources)
+            setTimeout(() => {
+                if (preloader.style.display !== 'none') {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                    }, 800);
+                }
+            }, 3000);
+
+
+            /* --- 2. GLASSMORPHIC NAVBAR SCROLL EFFECT --- */
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+
+            /* --- 3. RESPONSIVE MOBILE MENU --- */
+            const burgerMenu = document.getElementById('burger-menu');
+            const navLinks = document.getElementById('nav-links');
+            const navLinkItems = document.querySelectorAll('.nav-link');
+
+            burgerMenu.addEventListener('click', () => {
+                burgerMenu.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu on clicking any navigation anchor
+            navLinkItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    burgerMenu.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+
+            /* --- 4. SCROLL REVEAL (INTERSECTION OBSERVER) --- */
+            const revealElements = document.querySelectorAll('.reveal-element');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+
+
+            /* --- 5. NAV LINK ACTIVE STATE TRACKING --- */
+            const sections = document.querySelectorAll('section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Detect if scrolled into section boundary
+                    if (window.scrollY >= (sectionTop - 250)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinkItems.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').slice(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+
+            /* --- 6. PORTFOLIO FILTERING GRID --- */
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button state
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        
+                        if (filterValue === 'all' || category === filterValue) {
+                            // Reveal transition
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            // Hide transition
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 400);
+                        }
+                    });
+                });
+            });
+
+
+            /* --- 7. MOCK PORTFOLIO DATA & MODALS --- */
+            const projectDetails = {
+                '1': {
+                    title: 'The Sovereign Penthouse',
+                    category: 'Residential',
+                    overview: 'A luxury multi-level residential penthouse tailored for a modern lifestyle in South Delhi. Features customized double-height floor-to-ceiling visual frameworks, expansive customized gold metal dividers, Italian statuario marble accents, and velvet draperies.',
+                    details: 'The challenge lay in converting a fragmented structural core into a unified, open-plan space without compromising support walls. We resolved this by introducing architectural columns covered in custom veneer paneling and copper frames. The design features tailored modular kitchen areas and smart ambient lighting setups.',
+                    location: 'South Delhi, India',
+                    year: '2025',
+                    size: '4,800 sq ft',
+                    palette: ['#FAF8F5', '#1C1C1C', '#C9A84C', '#E5DED4', '#5A564F']
+                },
+                '2': {
+                    title: 'Nova Heights Corporate HQ',
+                    category: 'Commercial',
+                    overview: 'A contemporary corporate workspace designed to foster collaborative workflow, deep focus, and biophilic wellness. Located in Sector 62, Noida, this space supports over 200 workstation bays and executive chambers.',
+                    details: 'We designed the open-plan desk clusters to reduce acoustic bounce by using sound-absorbing felt ceiling baffles and custom divider carpets. To boost productivity, we integrated smart circadian lighting that shifts color temperature from morning to evening, along with multi-tier indoor vertical garden systems.',
+                    location: 'Noida, NCR, India',
+                    year: '2025',
+                    size: '12,500 sq ft',
+                    palette: ['#F3F4F6', '#1E293B', '#3B82F6', '#10B981', '#64748B']
+                },
+                '3': {
+                    title: 'The Amber Lounge',
+                    category: 'Hospitality',
+                    overview: 'An intimate, luxurious cocktail lounge and culinary bar at Connaught Place. Designed with deep velvet booths, dark brass trims, and a centralized custom-carved absolute black marble bar counter.',
+                    details: 'Achieving acoustic seclusion within a heavy-traffic commercial zone required acoustic glass windows and customized wood wall panels. Lighting levels were designed using dynamic DALI systems, ensuring a smooth transition from a brightly lit daytime coffee space to an atmospheric night lounge.',
+                    location: 'Connaught Place, New Delhi',
+                    year: '2024',
+                    size: '3,200 sq ft',
+                    palette: ['#121212', '#C9A84C', '#4A2A18', '#78350F', '#F59E0B']
+                },
+                '4': {
+                    title: 'Serenity Villa',
+                    category: 'Residential',
+                    overview: 'A modern, coastal-inspired family retreat focusing on minimalism, raw natural materials, and sustainable temperature layouts. Located in Chanakyapuri, New Delhi.',
+                    details: 'The project focuses on raw Indian sandstone floors, light ash-wood joinery, and natural linen curtains. The ventilation scheme uses thermal drafts and deep overhangs to naturally cool the main living rooms during intense Delhi summers.',
+                    location: 'Chanakyapuri, New Delhi',
+                    year: '2025',
+                    size: '6,500 sq ft',
+                    palette: ['#FAF8F5', '#8C7A6B', '#DCD4C4', '#A3B19B', '#4E483F']
+                },
+                '5': {
+                    title: 'Aura Wellness Center',
+                    category: 'Commercial',
+                    overview: 'A minimalist retail, yoga, and meditation studio designed to reflect peace, clarity, and biophilic harmony. Created with custom light tunnels, curved partitions, and sensory walls.',
+                    details: 'We created an acoustic isolation barrier using double-layered drywalls packed with sound mineral wool. Curved walls lead visitors through a journey from high-contrast reception lounges to warm, diffuse meditation zones, complete with hidden scent-diffusers and water fountains.',
+                    location: 'Greater Kailash, New Delhi',
+                    year: '2024',
+                    size: '2,800 sq ft',
+                    palette: ['#FAF8F5', '#DFD8CF', '#C9A84C', '#A8A297', '#E5E0D8']
+                },
+                '6': {
+                    title: 'Grand Hyatt Boutique Suite',
+                    category: 'Hospitality',
+                    overview: 'A high-end suite showcasing luxury hotel styling, custom gold wall framing, integrated automated lighting systems, and curated heritage silk partitions.',
+                    details: 'This space features smart glass partitions that transition from transparent to frosted at the touch of a button. The custom bed headboard was detailed with hand-embroidered Banarasi silk panels, balanced by elegant brushed rose-gold hardware and minimal charcoal framing.',
+                    location: 'Aerocity, New Delhi',
+                    year: '2025',
+                    size: '1,400 sq ft',
+                    palette: ['#1C1C1C', '#C9A84C', '#D4AF37', '#EAE6E1', '#4F4F4F']
+                }
+            };
+
+            const projectModal = document.getElementById('project-modal');
+            const closeProjectModal = document.getElementById('close-project-modal');
+
+            // Select elements inside project details modal
+            const modalImg = document.getElementById('modal-project-img');
+            const modalTitle = document.getElementById('modal-project-title');
+            const modalCategory = document.getElementById('modal-project-category');
+            const modalOverview = document.getElementById('modal-project-overview');
+            const modalDetails = document.getElementById('modal-project-details');
+            const modalLocation = document.getElementById('modal-project-location');
+            const modalYear = document.getElementById('modal-project-year');
+            const modalSize = document.getElementById('modal-project-size');
+            const modalPalette = document.getElementById('modal-project-palette');
+
+            // Attach click listeners to view project triggers
+            document.querySelectorAll('.open-project-modal').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const card = e.target.closest('.project-card');
+                    const projectId = card.getAttribute('data-project-id');
+                    const data = projectDetails[projectId];
+
+                    if (data) {
+                        // Populate modal values
+                        modalImg.src = card.querySelector('img').src;
+                        modalTitle.textContent = data.title;
+                        modalCategory.textContent = data.category;
+                        modalOverview.textContent = data.overview;
+                        modalDetails.textContent = data.details;
+                        modalLocation.textContent = data.location;
+                        modalYear.textContent = data.year;
+                        modalSize.textContent = data.size;
+
+                        // Build color palette dots
+                        modalPalette.innerHTML = '';
+                        data.palette.forEach(color => {
+                            const dot = document.createElement('div');
+                            dot.classList.add('color-dot');
+                            dot.style.backgroundColor = color;
+                            dot.title = color;
+                            modalPalette.appendChild(dot);
+                        });
+
+                        // Show modal
+                        projectModal.classList.add('active');
+                        document.body.style.overflow = 'hidden'; // Lock background scroll
+                    }
+                });
+            });
+
+            closeProjectModal.addEventListener('click', () => {
+                projectModal.classList.remove('active');
+                document.body.style.overflow = ''; // Unlock scroll
+            });
+
+            // Close modal when clicking on backdrop overlay
+            window.addEventListener('click', (e) => {
+                if (e.target === projectModal) {
+                    projectModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+
+            /* --- 8. CONSULTATION BOOKING MODAL --- */
+            const consultationModal = document.getElementById('consultation-modal');
+            const closeConsultationModal = document.getElementById('close-consultation-modal');
+            const triggers = document.querySelectorAll('.trigger-consultation');
+
+            triggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    consultationModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            closeConsultationModal.addEventListener('click', () => {
+                consultationModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            // Close modal on overlay click
+            window.addEventListener('click', (e) => {
+                if (e.target === consultationModal) {
+                    consultationModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+
+            /* --- 9. CLIENT TESTIMONIALS SLIDER --- */
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.dot');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                let next = currentSlide + 1;
+                if (next >= slides.length) next = 0;
+                showSlide(next);
+            }
+
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+            }
+
+            function resetSlideShow() {
+                clearInterval(slideInterval);
+                startSlideShow();
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                    resetSlideShow();
+                });
+            });
+
+            // Initialize slide show
+            startSlideShow();
+
+
+            /* --- 10. BACK TO TOP SCROLL TRIGGER --- */
+            const backToTop = document.getElementById('back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 600) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+
+            /* --- 11. TOAST NOTIFICATION UTILITY --- */
+            const toast = document.getElementById('toast-success');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+
+            function showToast(title, message) {
+                toastTitle.textContent = title;
+                toastMessage.textContent = message;
+                toast.classList.add('active');
+                setTimeout(() => {
+                    toast.classList.remove('active');
+                }, 4000); // Disappears after 4 seconds
+            }
+
+
+            /* --- 12. CONTACT & BOOKING FORM VALIDATIONS --- */
+            const contactForm = document.getElementById('contact-form');
+            const consultationForm = document.getElementById('consultation-form');
+            const newsletterForm = document.getElementById('newsletter-form');
+
+            // Contact Form Submit Handler
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const service = document.getElementById('contact-service').value;
+                const message = document.getElementById('contact-message').value.trim();
+
+                // Basic validation
+                if (!name || !email || !service || !message) {
+                    alert('Please fill out all required fields.');
+                    return;
+                }
+
+                if (!validateEmail(email)) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+
+                // Simulate success
+                showToast('Message Sent', 'Thank you. We will contact you within 24 hours.');
+                contactForm.reset();
+            });
+
+            // Consultation Booking Form Submit Handler
+            consultationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('book-name').value.trim();
+                const email = document.getElementById('book-email').value.trim();
+                const phone = document.getElementById('book-phone').value.trim();
+                const date = document.getElementById('book-date').value;
+                const time = document.getElementById('book-time').value;
+
+                if (!name || !email || !phone || !date || !time) {
+                    alert('Please fill out all required booking fields.');
+                    return;
+                }
+
+                if (!validateEmail(email)) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+
+                // Simulate success
+                consultationModal.classList.remove('active');
+                document.body.style.overflow = '';
+                showToast('Booking Confirmed', `Consultation scheduled for ${date} (${time}).`);
+                consultationForm.reset();
+            });
+
+            // Newsletter Submit Handler
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = newsletterForm.querySelector('.newsletter-input');
+                const email = emailInput.value.trim();
+
+                if (validateEmail(email)) {
+                    showToast('Subscribed!', 'Thank you for joining our newsletter list.');
+                    emailInput.value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+
+            // Helper function for email validation
+            function validateEmail(email) {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+            }
+
+        });
+    </script>
+</body>
+</html>
